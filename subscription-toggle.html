@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subscription Toggle</title>
+  
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f7f7f7;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Cohesive card widget container */
+    .scene {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 370px;
+      padding: 36px 24px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 24px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.03), 
+                  0 1px 3px rgba(0, 0, 0, 0.02);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .billing-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #b0b0b0;
+      margin-bottom: 24px;
+      user-select: none;
+    }
+
+    /* ── Outer Pill Toggle ── */
+    .toggle-wrap {
+      position: relative;
+      background: #ffffff;
+      border: 1.5px solid rgba(0, 0, 0, 0.07);
+      border-radius: 999px;
+      padding: 4px;
+      display: inline-flex;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      margin-bottom: 24px;
+    }
+
+    .track-pill {
+      position: absolute;
+      top: 4px; left: 4px;
+      height: calc(100% - 8px);
+      background: #111;
+      border-radius: 999px;
+      z-index: 0;
+      pointer-events: none;
+      transition: width 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ── Free Tab ── */
+    .tab-free {
+      position: relative; z-index: 1;
+      cursor: pointer;
+      padding: 9px 24px;
+      border-radius: 999px;
+      font-size: 14px; font-weight: 500;
+      color: #888;
+      white-space: nowrap; user-select: none;
+      transition: color 0.25s ease;
+    }
+    .tab-free:hover:not(.active) {
+      color: #444;
+    }
+    .tab-free.active { color: #fff; }
+
+    /* ── Paid section ── */
+    .tab-paid {
+      position: relative; z-index: 1;
+      display: flex; align-items: center;
+      cursor: pointer;
+      border-radius: 999px;
+      user-select: none;
+    }
+
+    .paid-label {
+      font-size: 14px; font-weight: 500;
+      color: #888;
+      white-space: nowrap;
+      padding: 9px 24px;
+      transition: font-size 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  padding   0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  color     0.25s ease;
+    }
+    .paid-label:hover:not(.active) {
+      color: #444;
+    }
+    .tab-paid.expanded .paid-label {
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #b0b0b0;
+      padding: 9px 4px 9px 18px;
+      cursor: default;
+    }
+
+    .divider {
+      width: 1px; height: 14px;
+      background: rgba(0, 0, 0, 0.08); flex-shrink: 0;
+      margin: 0 2px;
+      opacity: 0;
+      transition: opacity 0.2s ease 0.1s;
+    }
+    .tab-paid.expanded .divider { opacity: 1; }
+
+    .period-slots {
+      display: flex; overflow: hidden;
+      max-width: 0; opacity: 0;
+      transition: max-width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity   0.25s ease;
+    }
+    .tab-paid.expanded .period-slots { max-width: 260px; opacity: 1; }
+
+    .period-tab {
+      position: relative; z-index: 1;
+      cursor: pointer;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13.5px; font-weight: 500;
+      color: #888;
+      white-space: nowrap;
+      transition: color 0.25s ease;
+    }
+    .period-tab:hover:not(.active) {
+      color: #444;
+    }
+    .period-tab.active { color: #fff; }
+
+    .badge {
+      display: inline-block;
+      font-size: 9px; font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 2px 6px;
+      border-radius: 99px; margin-left: 6px;
+      vertical-align: middle;
+      border: 1px solid currentColor;
+      opacity: 0.85;
+    }
+
+    /* ── Price Area ── */
+    .price-area {
+      text-align: center;
+      min-height: 80px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      width: 100%;
+      user-select: none;
+    }
+
+    .price-main {
+      font-size: 46px; font-weight: 700;
+      color: #111; letter-spacing: -0.03em; line-height: 1;
+    }
+    .price-sub {
+      font-size: 13.5px; color: #999; font-weight: 400;
+    }
+
+    /* ── Details Expand Button ── */
+    .details-trigger-wrap {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                  height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                  margin 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      height: 0;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+    .details-trigger-wrap.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      height: 32px;
+      margin-bottom: 8px;
+    }
+
+    .details-toggle-btn {
+      background: transparent;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #888;
+      padding: 6px 14px;
+      border-radius: 99px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .details-toggle-btn:hover {
+      background: rgba(0, 0, 0, 0.04);
+      color: #111;
+    }
+    .details-toggle-btn svg {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .details-toggle-btn.open svg {
+      transform: rotate(180deg);
+    }
+
+    /* ── Dropdown Panel (Smooth Height CSS Grid Transition) ── */
+    .dropdown-wrapper {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      width: 100%;
+    }
+    .dropdown-wrapper.open {
+      grid-template-rows: 1fr;
+      margin-top: 16px;
+    }
+
+    .dropdown-panel {
+      min-height: 0;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03), 
+                  0 2px 10px rgba(0, 0, 0, 0.01);
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      width: 100%;
+    }
+    .dropdown-wrapper.open .dropdown-panel {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .drop-inner {
+      padding: 18px 20px;
+      transition: opacity 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .drop-inner.fade-out {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .drop-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .drop-plan-name {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    .drop-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111;
+      letter-spacing: -0.02em;
+    }
+    .drop-price .unit {
+      font-size: 11px;
+      font-weight: 400;
+      color: #999;
+      margin-left: 1px;
+    }
+
+    .drop-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drop-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #444;
+      font-weight: 400;
+      line-height: 1.4;
+      
+      /* Staggered entry animations */
+      opacity: 0;
+      animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .drop-item:nth-child(1) { animation-delay: 0.04s; }
+    .drop-item:nth-child(2) { animation-delay: 0.08s; }
+    .drop-item:nth-child(3) { animation-delay: 0.12s; }
+    .drop-item:nth-child(4) { animation-delay: 0.16s; }
+
+    .drop-check {
+      color: #111;
+      opacity: 0.8;
+      flex-shrink: 0;
+    }
+
+    /* ── Animation Keyframes ── */
+    @keyframes slideUpFade {
+      0% {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes priceExit {
+      0% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-8px);
+        filter: blur(1.5px);
+      }
+    }
+
+    @keyframes priceEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(8px);
+        filter: blur(1.5px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="scene">
+
+  <span class="billing-label">Billing Plan</span>
+
+  <!-- Toggle Wrap -->
+  <div class="toggle-wrap" id="mainToggle">
+    <div class="track-pill" id="mainPill"></div>
+    <div class="tab-free active" id="freeTab">Free</div>
+    <div class="tab-paid" id="paidTab">
+      <span class="paid-label" id="paidLabel">Paid</span>
+      <div class="divider"></div>
+      <div class="period-slots">
+        <div class="period-tab active" data-val="monthly">Monthly</div>
+        <div class="period-tab" data-val="annual">Annual <span class="badge">−20%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Price Area -->
+  <div class="price-area">
+    <div class="price-main" id="priceMain">$0</div>
+    <div class="price-sub"  id="priceSub">Free forever</div>
+  </div>
+
+  <!-- Details Trigger Button -->
+  <div class="details-trigger-wrap" id="detailsTriggerWrap">
+    <button class="details-toggle-btn" id="arrowBtn">
+      <span id="arrowText">View Plan Details</span>
+      <svg class="chevron-svg" width="10" height="6" viewBox="0 0 10 6" fill="none">
+        <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Dropdown Card (restructured to be below the price area) -->
+  <div class="dropdown-wrapper" id="dropdownWrapper">
+    <div class="dropdown-panel" id="dropPanel">
+      <div class="drop-inner" id="dropInner"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const prices = {
+    free:    { main: '$0',    sub: 'Free forever' },
+    monthly: { main: '$12',   sub: 'per month' },
+    annual:  { main: '$9.60', sub: 'per month · billed $115 / yr' },
+  };
+
+  const planDetails = {
+    monthly: {
+      name: 'Monthly',
+      price: '$12', unit: '/mo',
+      items: [
+        'Cancel anytime, no commitment',
+        'Access to all core features',
+        'Up to 5 team seats',
+        'Email & chat support',
+      ],
+    },
+    annual: {
+      name: 'Annual',
+      price: '$115', unit: '/yr',
+      items: [
+        'Save 20% vs monthly billing',
+        'Everything in Monthly',
+        'Advanced analytics dashboard',
+        'Priority support & onboarding',
+      ],
+    },
+  };
+
+  let plan     = 'free';
+  let period   = 'monthly';
+  let dropOpen = false;
+
+  const mainPill  = document.getElementById('mainPill');
+  const freeTab   = document.getElementById('freeTab');
+  const paidTab   = document.getElementById('paidTab');
+  const paidLabel = document.getElementById('paidLabel');
+  const arrowBtn  = document.getElementById('arrowBtn');
+  const arrowText = document.getElementById('arrowText');
+  const detailsTriggerWrap = document.getElementById('detailsTriggerWrap');
+  const dropdownWrapper = document.getElementById('dropdownWrapper');
+  const dropPanel = document.getElementById('dropPanel');
+  const dropInner = document.getElementById('dropInner');
+  const priceMain = document.getElementById('priceMain');
+  const priceSub  = document.getElementById('priceSub');
+
+  // ── pill position and width calculation ──
+  function setPill(el) {
+    const wrap  = document.getElementById('mainToggle');
+    const wRect = wrap.getBoundingClientRect();
+    const eRect = el.getBoundingClientRect();
+    const offset = parseInt(getComputedStyle(mainPill).left);
+    mainPill.style.width     = eRect.width + 'px';
+    mainPill.style.transform = `translateX(${eRect.left - wRect.left - offset}px)`;
+  }
+
+  // ── butter-smooth price transition ──
+  function setPrice(key) {
+    // Reset animations
+    priceMain.style.animation = 'none';
+    priceSub.style.animation = 'none';
+    
+    // Force browser reflow to re-trigger the CSS animation
+    void priceMain.offsetWidth;
+    void priceSub.offsetWidth;
+    
+    priceMain.style.animation = 'priceExit 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+    priceSub.style.animation = 'priceExit 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+    
+    setTimeout(() => {
+      priceMain.textContent = prices[key].main;
+      priceSub.textContent  = prices[key].sub;
+      
+      priceMain.style.animation = 'priceEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+      priceSub.style.animation = 'priceEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+    }, 180);
+  }
+
+  // ── dropdown content renderer with premium svg checkmarks ──
+  function renderDropContent(p) {
+    const d = planDetails[p];
+    dropInner.innerHTML = `
+      <div class="drop-header">
+        <span class="drop-plan-name">${d.name} Features</span>
+        <span class="drop-price">${d.price}<span class="unit">${d.unit}</span></span>
+      </div>
+      <div class="drop-list">
+        ${d.items.map(i => `
+          <div class="drop-item">
+            <svg class="drop-check" width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M11.6666 3.5L5.24992 9.91667L2.33325 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>${i}</span>
+          </div>`).join('')}
+      </div>`;
+  }
+
+  function openDrop() {
+    if (dropOpen) return;
+    dropOpen = true;
+    renderDropContent(period);
+    dropdownWrapper.classList.add('open');
+    arrowBtn.classList.add('open');
+    arrowText.textContent = 'Hide Plan Details';
+  }
+
+  function closeDrop() {
+    if (!dropOpen) return;
+    dropOpen = false;
+    dropdownWrapper.classList.remove('open');
+    arrowBtn.classList.remove('open');
+    arrowText.textContent = 'View Plan Details';
+  }
+
+  function updateDropIfOpen(newPeriod) {
+    if (!dropOpen) return;
+    dropInner.classList.add('fade-out');
+    setTimeout(() => {
+      renderDropContent(newPeriod);
+      dropInner.classList.remove('fade-out');
+    }, 140);
+  }
+
+  // ── arrow click ──
+  arrowBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    dropOpen ? closeDrop() : openDrop();
+  });
+
+  // ── Free click ──
+  freeTab.addEventListener('click', () => {
+    if (plan === 'free') return;
+    plan = 'free';
+    freeTab.classList.add('active');
+    paidTab.classList.remove('expanded');
+    detailsTriggerWrap.classList.remove('visible');
+    closeDrop();
+    requestAnimationFrame(() => setPill(freeTab));
+    setPrice('free');
+  });
+
+  // ── Paid label click ──
+  paidLabel.addEventListener('click', () => {
+    if (plan === 'paid') return;
+    activatePaid();
+  });
+
+  function activatePaid() {
+    plan = 'paid';
+    freeTab.classList.remove('active');
+    paidTab.classList.add('expanded');
+    setTimeout(() => {
+      const activeTab = document.querySelector('.period-tab.active');
+      setPill(activeTab);
+      detailsTriggerWrap.classList.add('visible');
+    }, 60);
+    setPrice(period);
+  }
+
+  // ── Period tab clicks ──
+  document.querySelectorAll('.period-tab').forEach(tab => {
+    tab.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (plan !== 'paid') { activatePaid(); return; }
+      const newPeriod = tab.dataset.val;
+      if (newPeriod === period) return;
+      period = newPeriod;
+      document.querySelectorAll('.period-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      requestAnimationFrame(() => {
+        setPill(tab);
+      });
+      setPrice(period);
+      updateDropIfOpen(period);
+    });
+  });
+
+  // ── click outside to close dropdown ──
+  document.addEventListener('click', e => {
+    if (!dropOpen) return;
+    if (!dropPanel.contains(e.target) && !arrowBtn.contains(e.target)) closeDrop();
+  });
+
+  // ── resize listener for track pill responsiveness ──
+  window.addEventListener('resize', () => {
+    const activeEl = plan === 'free' ? freeTab : document.querySelector('.period-tab.active');
+    if (activeEl) setPill(activeEl);
+  });
+
+  // ── init ──
+  requestAnimationFrame(() => setPill(freeTab));
+</script>
+</body>
+</html>

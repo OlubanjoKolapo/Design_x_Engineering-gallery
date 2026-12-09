@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Mascot</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; }
+  body { display: grid; place-items: end center; }
+  #mascot {
+    height: min(94vh, calc(100vw * 407 / 565));
+    aspect-ratio: 565 / 407;
+  }
+</style>
+</head>
+<body>
+<div id="mascot"></div>
+
+<script src="mascot.js"></script>
+<script>
+  // Optional fixed pose, e.g. index.html?look=0.9,0.15
+  const look = new URLSearchParams(location.search).get('look');
+  const [gx, gy = 0] = look ? look.split(',').map(Number) : [];
+  new Mascot(document.getElementById('mascot'), {
+    crop: 0,
+    gaze: look ? { x: gx || 0, y: gy || 0 } : null,
+  });
+</script>
+</body>
+</html>

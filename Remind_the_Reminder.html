@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remind the Reminder — Concept</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #F6F6F4;
+            --surface-main: #FFFFFF;
+            --surface-secondary: #F2F2F0;
+            --surface-hover: #EBEBE9;
+            --text-primary: #121212;
+            --text-secondary: #7A7A7C;
+            --border: rgba(0, 0, 0, 0.06);
+            --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.03);
+            --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.1);
+            
+            /* Cinematic Easings */
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --duration-slow: 0.9s;
+            --duration-med: 0.6s;
+            --duration-fast: 0.3s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            background-image: radial-gradient(circle at 50% 0%, #FFFFFF 0%, transparent 80%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            padding: 20px;
+        }
+
+        /* Portfolio Presentation Container */
+        .device-container {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            height: 850px;
+            max-height: 90vh;
+            background: var(--surface-main);
+            border-radius: 40px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.02);
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        /* Screens Base */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 48px 32px;
+            display: flex;
+            flex-direction: column;
+            transition: opacity var(--duration-med) var(--ease-out-expo), 
+                        transform var(--duration-slow) var(--ease-out-expo), 
+                        filter var(--duration-med) var(--ease-out-expo);
+            will-change: opacity, transform, filter;
+            background: var(--surface-main);
+            overflow-y: auto;
+            scroll-behavior: smooth;
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        .screen::-webkit-scrollbar {
+            display: none; /* Chrome, Safari and Opera */
+        }
+
+        .screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.98);
+        }
+
+        .screen.blurred {
+            filter: blur(12px);
+            transform: scale(0.94);
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 2.25rem;
+            font-weight: 300;
+            letter-spacing: -0.04em;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            margin-bottom: 48px;
+            letter-spacing: -0.01em;
+        }
+
+        /* Screen 1: Setup Elements */
+        .time-display {
+            font-size: 5.5rem;
+            font-weight: 200;
+            letter-spacing: -0.05em;
+            text-align: center;
+            margin: 48px 0 64px 0;
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: transform var(--duration-fast) var(--ease-out-expo);
+        }
+
+        .time-display:hover {
+            transform: scale(1.02);
+        }
+
+        .time-display span {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            letter-spacing: 0;
+        }
+
+        .inputs-container {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .input-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 500;
+        }
+
+        .input-field {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border);
+            padding: 8px 0 16px 0;
+            font-size: 1.15rem;
+            font-weight: 300;
+            color: var(--text-primary);
+            outline: none;
+            transition: border-color var(--duration-fast) ease;
+        }
+
+        .input-field:focus {
+            border-color: var(--text-primary);
+        }
+
+        .input-field::placeholder {
+            color: #C0C0C0;
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--text-primary);
+            color: var(--surface-main);
+            border: none;
+            padding: 20px 32px;
+            border-radius: 100px;
+            font-size: 1rem;
+            font-weight: 400;
+            cursor: pointer;
+            transition: transform var(--duration-fast) var(--ease-out-expo), 
+                        background-color var(--duration-fast) ease, 
+                        box-shadow var(--duration-fast) ease;
+            width: 100%;
+        }
+
+        #btn-save {
+            margin-top: 64px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background: #000000;
+            box-shadow: 0 16px 32px rgba(0,0,0,0.15);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background: var(--surface-secondary);
+            transform: translateY(0);
+            box-shadow: none;
+        }
+
+        /* Screen 2: Modal Overlay */
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--duration-med) var(--ease-out-expo);
+            z-index: 10;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            width: 100%;
+            border-radius: 40px 40px 0 0;
+            padding: 56px 32px 64px 32px;
+            box-shadow: var(--shadow-modal);
+            transform: translateY(100%);
+            transition: transform var(--duration-slow) var(--ease-out-expo);
+            border-top: 1px solid rgba(255,255,255,0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal-title {
+            font-size: 1.75rem;
+            font-weight: 300;
+            margin-bottom: 16px;
+            text-align: center;
+            letter-spacing: -0.03em;
+        }
+
+        .modal-desc {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 48px;
+            line-height: 1.5;
+            font-weight: 300;
+            max-width: 90%;
+        }
+
+        .modal-actions {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .modal-actions .btn {
+            margin: 0;
+        }
+
+        /* Screen 3: Cascading Sequence */
+        #screen-success {
+            padding-top: 80px;
+        }
+
+        .success-header {
+            text-align: center;
+            margin-bottom: 56px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity var(--duration-slow) var(--ease-out-expo), 
+                        transform var(--duration-slow) var(--ease-out-expo);
+            transition-delay: 0.1s;
+        }
+
+        .success-header.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .success-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--surface-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px auto;
+        }
+
+        .success-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--text-primary);
+        }
+
+        .success-title {
+            font-weight: 300;
+            font-size: 1.75rem;
+            margin-bottom: 8px;
+            letter-spacing: -0.03em;
+        }
+
+        .success-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        .timeline-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .reminder-card {
+            background: var(--surface-main);
+            border-radius: 24px;
+            padding: 24px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-subtle);
+            border: 1px solid var(--border);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity var(--duration-slow) var(--ease-out-expo), 
+                        transform var(--duration-slow) var(--ease-out-expo);
+        }
+
+        .reminder-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Cinematic Staggering */
+        .reminder-card:nth-child(1) { transition-delay: 0.2s; }
+        .reminder-card:nth-child(2) { transition-delay: 0.3s; }
+        .reminder-card:nth-child(3) { transition-delay: 0.4s; }
+        .reminder-card.main-event { 
+            transition-delay: 0.5s; 
+            background: var(--text-primary); 
+            color: var(--surface-main); 
+            border: none;
+            box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+        }
+
+        .main-event .time-val { color: var(--surface-main); }
+        .main-event .time-label { color: rgba(255,255,255,0.7); }
+
+        .time-val {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: -0.02em;
+        }
+
+        .time-label {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .right-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .delete-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 6px;
+            margin: -6px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color var(--duration-fast), background-color var(--duration-fast), transform var(--duration-fast);
+        }
+
+        .delete-btn:hover {
+            color: #FF3B30;
+            background-color: rgba(255, 59, 48, 0.08);
+        }
+        
+        .delete-btn:active {
+            transform: scale(0.9);
+        }
+
+        #btn-done {
+            margin-top: auto;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity var(--duration-slow) var(--ease-out-expo), 
+                        transform var(--duration-slow) var(--ease-out-expo);
+            transition-delay: 0.4s;
+        }
+
+        #btn-done.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="device-container">
+
+        <!-- SCREEN 1: CREATE ALARM -->
+        <div class="screen" id="screen-setup">
+            <div>
+                <h1>New Reminder</h1>
+                <p class="subtitle">Set your primary event</p>
+            </div>
+
+            <div class="time-display">
+                11:00 <span>AM</span>
+            </div>
+
+            <div class="inputs-container">
+                <div class="input-group">
+                    <span class="input-label">Date</span>
+                    <input type="text" class="input-field" value="Tomorrow, October 24" readonly>
+                </div>
+
+                <div class="input-group">
+                    <span class="input-label">Note (Optional)</span>
+                    <input type="text" class="input-field" placeholder="e.g. Flight to Tokyo">
+                </div>
+            </div>
+
+            <button class="btn" id="btn-save">Save Alarm</button>
+        </div>
+
+        <!-- SCREEN 2: MODAL OVERLAY -->
+        <div class="modal-overlay" id="modal-overlay">
+            <div class="modal">
+                <h2 class="modal-title">Remind the reminder?</h2>
+                <p class="modal-desc">Mental preparation helps reduce friction. Would you like a few gentle nudges before the main event?</p>
+                
+                <div class="modal-actions">
+                    <button class="btn" id="btn-yes">Yes, prepare me</button>
+                    <button class="btn btn-secondary" id="btn-no">No, just the main reminder</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: SUCCESS & TIMELINE -->
+        <div class="screen hidden" id="screen-success">
+            <div class="success-header" id="success-header">
+                <div class="success-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"></path></svg>
+                </div>
+                <h2 class="success-title">Sequence Set</h2>
+                <p class="success-subtitle">You will be gently notified.</p>
+            </div>
+
+            <div class="timeline-container" id="timeline-list">
+                <!-- Injected via JS based on selection -->
+            </div>
+            
+            <button class="btn" id="btn-done">Done</button>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const screenSetup = document.getElementById('screen-setup');
+            const screenSuccess = document.getElementById('screen-success');
+            const modalOverlay = document.getElementById('modal-overlay');
+            
+            const btnSave = document.getElementById('btn-save');
+            const btnYes = document.getElementById('btn-yes');
+            const btnNo = document.getElementById('btn-no');
+            const btnDone = document.getElementById('btn-done');
+            
+            const timelineList = document.getElementById('timeline-list');
+            const successHeader = document.getElementById('success-header');
+
+            // 1. Show Modal (Cinematic Blur + Slide Up)
+            btnSave.addEventListener('click', () => {
+                screenSetup.classList.add('blurred');
+                modalOverlay.classList.add('active');
+            });
+
+            // 2a. Handle "Yes, prepare me"
+            btnYes.addEventListener('click', () => {
+                transitionToSuccess(true);
+            });
+
+            // 2b. Handle "No, just the main reminder"
+            btnNo.addEventListener('click', () => {
+                transitionToSuccess(false);
+            });
+            
+            // 3. Reset Flow (Done)
+            btnDone.addEventListener('click', () => {
+                screenSuccess.classList.add('hidden');
+                successHeader.classList.remove('visible');
+                btnDone.classList.remove('visible');
+                timelineList.innerHTML = '';
+                
+                setTimeout(() => {
+                    screenSetup.classList.remove('hidden');
+                }, 600); // Wait for screen fade out
+            });
+
+            function transitionToSuccess(withPreReminders) {
+                // Hide modal
+                modalOverlay.classList.remove('active');
+                
+                setTimeout(() => {
+                    // Hide setup screen & remove blur
+                    screenSetup.classList.add('hidden');
+                    screenSetup.classList.remove('blurred');
+                    
+                    setTimeout(() => {
+                        buildAndShowTimeline(withPreReminders);
+                    }, 200);
+                }, 500); // Wait for modal slide down
+            }
+
+            function buildAndShowTimeline(withPreReminders) {
+                screenSuccess.classList.remove('hidden');
+                
+                // Trigger header entrance
+                requestAnimationFrame(() => {
+                    successHeader.classList.add('visible');
+                });
+
+                let cardsHTML = '';
+
+                if (withPreReminders) {
+                    cardsHTML += `
+                        <div class="reminder-card">
+                            <span class="time-label">First nudge</span>
+                            <div class="right-group">
+                                <span class="time-val">10:45 AM</span>
+                                <button class="delete-btn" aria-label="Delete reminder">
+                                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="reminder-card">
+                            <span class="time-label">Getting closer</span>
+                            <div class="right-group">
+                                <span class="time-val">10:50 AM</span>
+                                <button class="delete-btn" aria-label="Delete reminder">
+                                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="reminder-card">
+                            <span class="time-label">Final prep</span>
+                            <div class="right-group">
+                                <span class="time-val">10:55 AM</span>
+                                <button class="delete-btn" aria-label="Delete reminder">
+                                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                cardsHTML += `
+                    <div class="reminder-card main-event">
+                        <span class="time-label">Main Event</span>
+                        <div class="right-group">
+                            <span class="time-val">11:00 AM</span>
+                        </div>
+                    </div>
+                `;
+
+                timelineList.innerHTML = cardsHTML;
+
+                // Trigger cascading entrance
+                const cards = document.querySelectorAll('.reminder-card');
+                requestAnimationFrame(() => {
+                    setTimeout(() => {
+                        cards.forEach(card => card.classList.add('visible'));
+                        btnDone.classList.add('visible');
+                    }, 50);
+                });
+
+                // Attach delete functionality
+                const deleteBtns = document.querySelectorAll('.delete-btn');
+                deleteBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const card = this.closest('.reminder-card');
+                        card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                        card.style.opacity = '0';
+                        card.style.transform = 'scale(0.95)';
+                        setTimeout(() => card.remove(), 300);
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
