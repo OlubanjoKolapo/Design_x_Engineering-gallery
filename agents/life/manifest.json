@@ -1,0 +1,366 @@
+{
+  "id": "life",
+  "name": "Life",
+  "kind": "ui-library",
+  "version": "1.0.0",
+  "status": "live",
+  "tagline": "Motion and micro-interactions that make static apps feel alive.",
+  "description": "A composable brief for coding agents. Pick a motion feel, a surface style, glow, hover and the component packs you need; Life assembles one LIFE.md your agent can follow end to end.",
+  "outputFile": "LIFE.md",
+  "compose": {
+    "order": [
+      "core/intro",
+      "platform",
+      "feel",
+      "surface",
+      "glow",
+      "interaction",
+      "extras",
+      "packs",
+      "core/finish"
+    ],
+    "always": {
+      "core/intro": "modules/core/intro.md",
+      "core/finish": "modules/core/finish.md"
+    },
+    "platformBlocks": {
+      "syntax": "<!-- platform:native --> ... <!-- /platform -->  and  <!-- platform:web --> ... <!-- /platform -->",
+      "rule": "Keep blocks whose platform matches the chosen platform, drop the others, and remove the marker comments themselves."
+    },
+    "placeholders": {
+      "{{APP_CONTEXT}}": "The text from the optional 'About your app' field. If empty, use: 'Infer what the product is and who uses it from the codebase, README and screen names, and state your understanding in the Phase 0 report.'",
+      "{{CONFIG_SUMMARY}}": "A bullet list of every group label and the chosen option labels, in group order.",
+      "{{CONFIG_OBJECT}}": "A TypeScript object literal of the chosen option ids, e.g. { platform: 'native', feel: 'fluid', surface: 'glass', glow: 'soft', interaction: 'lift', extras: ['haptics','shimmer','shake'], packs: ['navigation','headers'] }"
+    },
+    "separator": "\n\n---\n\n"
+  },
+  "groups": [
+    {
+      "id": "platform",
+      "label": "Platform",
+      "type": "single",
+      "default": "native",
+      "options": [
+        {
+          "id": "native",
+          "label": "React Native",
+          "blurb": "Expo or bare. Reanimated, Gesture Handler, haptics.",
+          "file": "modules/platform/native.md"
+        },
+        {
+          "id": "web",
+          "label": "Web (React)",
+          "blurb": "Next.js, Vite or Remix. Motion, CSS and the View Transitions API.",
+          "file": "modules/platform/web.md"
+        }
+      ]
+    },
+    {
+      "id": "feel",
+      "label": "Motion feel",
+      "type": "single",
+      "default": "fluid",
+      "options": [
+        {
+          "id": "fluid",
+          "label": "Fluid",
+          "blurb": "Smooth like butter. Soft springs with a gentle settle.",
+          "file": "modules/feel/fluid.md"
+        },
+        {
+          "id": "snappy",
+          "label": "Snappy",
+          "blurb": "Quick and precise. No overshoot, tool-like.",
+          "file": "modules/feel/snappy.md"
+        },
+        {
+          "id": "calm",
+          "label": "Calm",
+          "blurb": "Slow, quiet and mostly fades. Editorial and premium.",
+          "file": "modules/feel/calm.md"
+        },
+        {
+          "id": "playful",
+          "label": "Playful",
+          "blurb": "Bouncy overshoot and a wiggle on errors.",
+          "file": "modules/feel/playful.md"
+        }
+      ]
+    },
+    {
+      "id": "surface",
+      "label": "Surface",
+      "type": "single",
+      "default": "glass",
+      "options": [
+        {
+          "id": "flat",
+          "label": "Flat",
+          "blurb": "Solid surfaces, hairlines and soft elevation.",
+          "file": "modules/surface/flat.md"
+        },
+        {
+          "id": "glass",
+          "label": "Glassmorphism",
+          "blurb": "Frosted, blurred chrome over content.",
+          "file": "modules/surface/glass.md"
+        },
+        {
+          "id": "liquid-glass",
+          "label": "Liquid glass",
+          "blurb": "Refractive glass with a moving highlight. Falls back to glass.",
+          "file": "modules/surface/liquid-glass.md"
+        },
+        {
+          "id": "neumorphism",
+          "label": "Neumorphism",
+          "blurb": "Soft extruded controls pressed out of the background.",
+          "file": "modules/surface/neumorphism.md"
+        },
+        {
+          "id": "claymorphism",
+          "label": "Claymorphism",
+          "blurb": "Puffy, rounded, tactile 3D shapes.",
+          "file": "modules/surface/claymorphism.md"
+        }
+      ]
+    },
+    {
+      "id": "glow",
+      "label": "Glow",
+      "type": "single",
+      "default": "soft",
+      "options": [
+        {
+          "id": "off",
+          "label": "Off",
+          "blurb": "No glow anywhere.",
+          "file": "modules/glow/off.md"
+        },
+        {
+          "id": "soft",
+          "label": "Soft",
+          "blurb": "A quiet accent glow on the one main action.",
+          "file": "modules/glow/soft.md"
+        },
+        {
+          "id": "vivid",
+          "label": "Vivid",
+          "blurb": "Brighter glow, idle breathing and a border beam.",
+          "file": "modules/glow/vivid.md"
+        }
+      ]
+    },
+    {
+      "id": "interaction",
+      "label": "Hover & press",
+      "type": "single",
+      "default": "lift",
+      "options": [
+        {
+          "id": "scale",
+          "label": "Scale",
+          "blurb": "Grows on hover, sinks on press.",
+          "file": "modules/interaction/scale.md"
+        },
+        {
+          "id": "lift",
+          "label": "Lift",
+          "blurb": "Rises with a deeper shadow, settles on press.",
+          "file": "modules/interaction/lift.md"
+        },
+        {
+          "id": "spotlight",
+          "label": "Spotlight",
+          "blurb": "A soft light follows the pointer or finger.",
+          "file": "modules/interaction/spotlight.md"
+        },
+        {
+          "id": "magnetic",
+          "label": "Magnetic",
+          "blurb": "Controls lean toward the pointer.",
+          "file": "modules/interaction/magnetic.md"
+        },
+        {
+          "id": "tilt",
+          "label": "Tilt",
+          "blurb": "Cards tilt in 3D with a moving glare.",
+          "file": "modules/interaction/tilt.md"
+        }
+      ]
+    },
+    {
+      "id": "extras",
+      "label": "Extras",
+      "type": "multi",
+      "default": [
+        "haptics",
+        "shimmer",
+        "shake"
+      ],
+      "options": [
+        {
+          "id": "haptics",
+          "label": "Haptics",
+          "blurb": "Feel every key moment. Native only.",
+          "file": "modules/extras/haptics.md",
+          "platforms": [
+            "native"
+          ]
+        },
+        {
+          "id": "sound",
+          "label": "Sound",
+          "blurb": "Tiny UI ticks on key moments. Off by default.",
+          "file": "modules/extras/sound.md"
+        },
+        {
+          "id": "delight",
+          "label": "Delight",
+          "blurb": "Like bursts, rolling numbers, one-time confetti.",
+          "file": "modules/extras/delight.md"
+        },
+        {
+          "id": "shimmer",
+          "label": "Shimmer",
+          "blurb": "Skeleton loading instead of spinners.",
+          "file": "modules/extras/shimmer.md"
+        },
+        {
+          "id": "shake",
+          "label": "Jitter",
+          "blurb": "A short shake on errors.",
+          "file": "modules/extras/shake.md"
+        }
+      ]
+    },
+    {
+      "id": "packs",
+      "label": "Component packs",
+      "type": "multi",
+      "default": [
+        "navigation",
+        "headers",
+        "buttons-forms",
+        "lists"
+      ],
+      "options": [
+        {
+          "id": "navigation",
+          "label": "Navigation",
+          "blurb": "Tab bar or nav bar, sliding indicator, glowing create button.",
+          "file": "modules/packs/navigation.md"
+        },
+        {
+          "id": "headers",
+          "label": "Headers & scroll",
+          "blurb": "Collapsing headers, stretchy heroes, scroll-linked chrome.",
+          "file": "modules/packs/headers.md"
+        },
+        {
+          "id": "buttons-forms",
+          "label": "Buttons & forms",
+          "blurb": "Press feedback, loading to success morphs, inputs, toggles.",
+          "file": "modules/packs/buttons-forms.md"
+        },
+        {
+          "id": "lists",
+          "label": "Lists & cards",
+          "blurb": "Entrances, card press, image crossfades, pull to refresh.",
+          "file": "modules/packs/lists.md"
+        },
+        {
+          "id": "social",
+          "label": "Social",
+          "blurb": "Like, follow, save, stories.",
+          "file": "modules/packs/social.md"
+        },
+        {
+          "id": "commerce",
+          "label": "Commerce & tickets",
+          "blurb": "Steppers, checkout success, tickets and passes.",
+          "file": "modules/packs/commerce.md"
+        },
+        {
+          "id": "overlays",
+          "label": "Overlays",
+          "blurb": "Sheets, modals, menus, toasts, page transitions.",
+          "file": "modules/packs/overlays.md"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "minimal",
+      "label": "Minimal",
+      "blurb": "Just enough life. Snappy, flat, no glow.",
+      "selection": {
+        "feel": "snappy",
+        "surface": "flat",
+        "glow": "off",
+        "interaction": "scale",
+        "extras": [
+          "haptics",
+          "shimmer"
+        ],
+        "packs": [
+          "navigation",
+          "buttons-forms",
+          "lists"
+        ]
+      }
+    },
+    {
+      "id": "fluid",
+      "label": "Fluid",
+      "recommended": true,
+      "blurb": "Smooth like butter. Glass chrome, soft glow.",
+      "selection": {
+        "feel": "fluid",
+        "surface": "glass",
+        "glow": "soft",
+        "interaction": "lift",
+        "extras": [
+          "haptics",
+          "shimmer",
+          "shake"
+        ],
+        "packs": [
+          "navigation",
+          "headers",
+          "buttons-forms",
+          "lists"
+        ]
+      }
+    },
+    {
+      "id": "expressive",
+      "label": "Expressive",
+      "blurb": "Everything on. Liquid glass, vivid glow, delight.",
+      "selection": {
+        "feel": "playful",
+        "surface": "liquid-glass",
+        "glow": "vivid",
+        "interaction": "spotlight",
+        "extras": [
+          "haptics",
+          "sound",
+          "delight",
+          "shimmer",
+          "shake"
+        ],
+        "packs": [
+          "navigation",
+          "headers",
+          "buttons-forms",
+          "lists",
+          "social",
+          "commerce",
+          "overlays"
+        ]
+      }
+    }
+  ],
+  "presets_note": "Presets set every group except platform, which keeps the user's current choice."
+}

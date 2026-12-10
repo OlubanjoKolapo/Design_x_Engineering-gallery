@@ -159,6 +159,10 @@
   .collapsible > .clip { min-height: 0; overflow: hidden; }
 
   .group-h { font-size: 12px; font-weight: 500; color: var(--muted); padding: 14px 10px 6px; }
+  .group-h svg { width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; transform: rotate(35deg); }
+  .msg-ai a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; transition: text-decoration-color .2s; }
+  .msg-ai a:hover { text-decoration-color: currentColor; }
+  .msg-ai p + p { margin-top: 12px; }
   .item {
     position: relative; z-index: 1; width: 100%; border: 0; background: none; text-align: left; cursor: pointer;
     padding: 8px 10px; border-radius: 10px; font-size: 14px; color: var(--ink-2);
@@ -740,8 +744,13 @@
   /* ======================================================
      Data
      ====================================================== */
-  const GROUPS = ['Today', 'Yesterday', 'Previous 7 days'];
+  const GROUPS = ['Pinned', 'Today', 'Yesterday', 'Previous 7 days'];
+  const PIN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.8a2 2 0 0 1-1.1 1.8l-1.8.9A2 2 0 0 0 5 15.2V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.8a2 2 0 0 0-1.1-1.8l-1.8-.9A2 2 0 0 1 15 10.8V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>';
   const convs = [
+    { id: 'credits', group: 'Pinned', title: 'Who built this?', messages: [
+      { role: 'user', text: 'Who built this?' },
+      { role: 'ai', text: "This was built by Kolapo. You can find him on X at [@Kolapo_Olubanjo](https://x.com/Kolapo_Olubanjo).\n\nThe inspiration came from Alan: Kolapo built on Alan's original idea. Say hi to him at [@alanomrv](https://x.com/alanomrv)." },
+    ]},
     { id: 'lisbon', group: 'Today', title: 'Weekend in Lisbon', messages: [
       { role: 'user', text: 'Can you help me plan a weekend in Lisbon?' },
       { role: 'ai', text: "Absolutely. I'd split it by neighbourhood: Saturday in Alfama and Baixa for the old town, the viewpoints and a fado dinner, then Sunday out in Belém for the monastery, the riverside and the custard tarts. I've put a draft itinerary in the trip planner on the right." },
@@ -796,7 +805,7 @@
   for (const g of GROUPS) {
     const wrap = document.createElement('div');
     wrap.className = 'collapsible group';
-    wrap.innerHTML = `<div class="clip"><div class="group-h">${g}</div><div class="group-items"></div></div>`;
+    wrap.innerHTML = `<div class="clip"><div class="group-h">${g === 'Pinned' ? PIN_ICON : ''}${g}</div><div class="group-items"></div></div>`;
     const items = wrap.querySelector('.group-items');
     convs.filter(c => c.group === g).forEach(c => items.appendChild(itemEl(c)));
     groupsEl.appendChild(wrap);
@@ -883,8 +892,21 @@
   function msgEl(m) {
     const d = document.createElement('div');
     if (m.role === 'user') { d.className = 'msg-user'; d.textContent = m.text; }
-    else { d.className = 'msg-ai'; const p = document.createElement('p'); p.textContent = m.text; d.appendChild(p); }
+    else { d.className = 'msg-ai'; for (const para of m.text.split('\n\n')) d.appendChild(richP(para)); }
     return d;
+  }
+  // AI text may carry [label](https://…) links; everything else stays plain text
+  function richP(text) {
+    const p = document.createElement('p'), re = /\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g;
+    let last = 0, m;
+    while ((m = re.exec(text))) {
+      p.append(text.slice(last, m.index));
+      const a = document.createElement('a');
+      a.href = m[2]; a.textContent = m[1]; a.target = '_blank'; a.rel = 'noopener';
+      p.append(a); last = re.lastIndex;
+    }
+    p.append(text.slice(last));
+    return p;
   }
   const SUGGESTIONS = [
     ['Plan a trip', 'Three slow days somewhere warm'],

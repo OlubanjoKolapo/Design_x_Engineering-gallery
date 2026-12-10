@@ -1,0 +1,8 @@
+# Better Agents: module text and generated files must stay byte-identical across platforms (LF only).
+better-agents/** text eol=lf
+agents/** text eol=lf
+llms.txt text eol=lf
+*.zip binary
+*.png binary
+*.webp binary
+*.jpg binary
