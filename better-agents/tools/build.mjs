@@ -144,7 +144,6 @@ ${top('', '../', 'index')}
 <main id="main">
   <section class="wrap hero-c">
     ${ORB_TILE}
-    <a class="badge glass-pill fade-up" href="${esc(settings.author_href)}" rel="author"><span class="orb" aria-hidden="true"></span>By ${esc(settings.author_byline)}</a>
     <h1 class="display">${titleHtml(settings.section_name)}</h1>
     <p class="sub fade-up">${esc(settings.section_subtitle)}</p>
     <p class="lede fade-up">Markdown briefs for Claude Code, Cursor or Codex. Pick your options, copy one file, and your agent does the rest in your codebase.</p>
