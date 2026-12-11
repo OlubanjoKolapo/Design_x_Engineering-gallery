@@ -4,12 +4,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Better Agents · Skills &amp; UI libraries for coding agents</title>
+<title>Agents · Skills &amp; UI libraries for coding agents</title>
 <meta name="description" content="Skills &amp; UI libraries for coding agents: markdown briefs you hand to Claude Code, Cursor or Codex so they build better interfaces." />
 <meta name="theme-color" content="#1a1a1b" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Design × Engineering" />
-<meta property="og:title" content="Better Agents · Skills &amp; UI libraries for coding agents" />
+<meta property="og:title" content="Agents · Skills &amp; UI libraries for coding agents" />
 <meta property="og:description" content="Skills &amp; UI libraries for coding agents: markdown briefs you hand to Claude Code, Cursor or Codex so they build better interfaces." />
 <meta property="og:image" content="og.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -26,7 +26,7 @@
 <canvas id="fluid" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 <header class="top wrap">
-  <a class="logo glass-pill" href="../" aria-label="Design Engineering Experiments, home"><span class="orb" aria-hidden="true"></span><span>design_eng_exp</span></a>
+  <a class="logo glass-pill" href="../" aria-label="Design Engineering Experiments, home"><span class="orb" aria-hidden="true"></span><span>DesignxEng</span></a>
   <nav class="nav glass-pill" aria-label="Main">
     <a href="../">Gallery</a>
     <a href="" aria-current="page">Agents</a>
@@ -36,7 +36,7 @@
   <section class="wrap hero-c">
     <button class="orb-tile fade-up" type="button" aria-label="Shift the orb's colour"><span class="big-orb" aria-hidden="true"></span><span class="spec" aria-hidden="true"></span></button>
     <a class="badge glass-pill fade-up" href="https://kolapoe.vercel.app" rel="author"><span class="orb" aria-hidden="true"></span>By Design Engineer</a>
-    <h1 class="display">Better <em>Agents</em></h1>
+    <h1 class="display">Agents</h1>
     <p class="sub fade-up">Skills &amp; UI libraries for coding agents</p>
     <p class="lede fade-up">Markdown briefs for Claude Code, Cursor or Codex. Pick your options, copy one file, and your agent does the rest in your codebase.</p>
     <div class="actions fade-up"><a class="btn primary" href="#entriesTitle">Browse briefs</a><a class="btn" href="life/">Open Life</a></div>
@@ -48,10 +48,10 @@
     <div class="filters">
       <fieldset class="pills glass-pill" id="kinds"><legend class="sr">Filter by kind</legend><span class="pill-bg" aria-hidden="true"></span>
         <label class="pill"><input type="radio" name="kind" value="all" checked />All <span class="n">3</span></label>
-        <label class="pill"><input type="radio" name="kind" value="skill" />Skills <span class="n">2</span></label>
-        <label class="pill"><input type="radio" name="kind" value="ui-library" />UI Libraries <span class="n">1</span></label>
+        <label class="pill"><input type="radio" name="kind" value="skill" />Skills <span class="n">1</span></label>
+        <label class="pill"><input type="radio" name="kind" value="ui-library" />UI Libraries <span class="n">2</span></label>
       </fieldset>
-      <span class="filters-note">1 live · 2 coming soon</span>
+      <span class="filters-note">2 live · 1 coming soon</span>
     </div>
     <ul class="grid" id="grid">
       <li data-kind="ui-library" style="--accent:#ff6a4d" class="fade-up" data-i="0"><a class="acard" href="life/" aria-label="Life: Motion and micro-interactions that make static apps feel alive."><div class="aprev"><div class="lscene" data-preview="live" aria-hidden="true"><div class="lphone"><span class="lh"></span><span class="lc a"></span><span class="lc b"></span><span class="ltab"><span class="lind"></span><span class="lplus"></span></span></div></div></div>
@@ -60,9 +60,9 @@
       <li data-kind="skill" style="--accent:#8b7bff" class="fade-up" data-i="1"><div class="acard is-soon" aria-label="World Class, coming soon: Turns any static website into a world-class design site." role="group"><div class="aprev"><div class="art editorial" aria-hidden="true"><span>World<br />Class<i>Studio grade</i></span></div></div>
       <div class="ameta"><span class="aicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><div><h2>World Class</h2><p>Turns any static website into a world-class design site.</p></div></div>
       <div class="atags"><span class="tag">Skill</span><span class="tag soon">Soon</span></div></div></li>
-      <li data-kind="skill" style="--accent:#2fb5a3" class="fade-up" data-i="2"><div class="acard is-soon" aria-label="WebGL, coming soon: Adds WebGL animation to any site." role="group"><div class="aprev"><div class="art mesh" aria-hidden="true"></div></div>
-      <div class="ameta"><span class="aicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z"/><path d="M12 21.2V12m0 0 8-4.6M12 12 4 7.4"/></svg></span><div><h2>WebGL</h2><p>Adds WebGL animation to any site.</p></div></div>
-      <div class="atags"><span class="tag">Skill</span><span class="tag soon">Soon</span></div></div></li>
+      <li data-kind="ui-library" style="--accent:#2fb5a3" class="fade-up" data-i="2"><a class="acard" href="block-world/" aria-label="Block World: Scroll-driven WebGL scenes built from thousands of blocks."><div class="aprev"><div class="art mesh" aria-hidden="true"></div></div>
+      <div class="ameta"><span class="aicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z"/><path d="M12 21.2V12m0 0 8-4.6M12 12 4 7.4"/></svg></span><div><h2>Block World</h2><p>Scroll-driven WebGL scenes built from thousands of blocks.</p></div></div>
+      <div class="atags"><span class="tag">UI library</span><span class="tag new">New</span></div></a></li>
     </ul>
   </section>
 

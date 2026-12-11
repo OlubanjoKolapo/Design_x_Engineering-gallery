@@ -1,4 +1,4 @@
-# Adding an entry to Better Agents
+# Adding an entry to Agents
 
 Every page, raw file, zip and `llms.txt` line under `agents/` is generated from this folder. Adding **World Class**, **WebGL** or anything else takes three steps.
 
@@ -22,7 +22,7 @@ For a composable entry, also add `manifestPath: 'manifest.json'`. If you want sh
 ## 3. Rebuild
 
 ```sh
-npm run build:agents   # writes agents/ and the Better Agents block in llms.txt
+npm run build:agents   # writes agents/ and the Agents block in llms.txt
 npm test               # composer parity + build outputs
 ```
 

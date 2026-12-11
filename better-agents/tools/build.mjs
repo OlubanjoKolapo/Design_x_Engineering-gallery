@@ -9,6 +9,7 @@ import { settings, entries, kinds } from '../registry.mjs';
 import { compose, normalize, lineCount } from '../site/compose.js';
 import { zip } from '../site/zip.js';
 import { springCurve } from '../site/spring.js';
+import { buildBlockWorld } from '../block-world/tools/build.mjs';
 
 const SRC = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = resolve(SRC, '..');
@@ -87,7 +88,7 @@ function top(base, root, page) {
 <canvas id="fluid" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 <header class="top wrap">
-  <a class="logo glass-pill" href="${root}" aria-label="Design Engineering Experiments, home"><span class="orb" aria-hidden="true"></span><span>design_eng_exp</span></a>
+  <a class="logo glass-pill" href="${root}" aria-label="Design Engineering Experiments, home"><span class="orb" aria-hidden="true"></span><span>DesignxEng</span></a>
   <nav class="nav glass-pill" aria-label="Main">
     <a href="${root}">Gallery</a>
     <a href="${base}"${page === 'index' ? ' aria-current="page"' : ''}>${esc(settings.nav_label)}</a>
@@ -375,7 +376,8 @@ function llms(ctxs) {
 
 /* ---------------- main ---------------- */
 export function build() {
-  rmSync(OUT, { recursive: true, force: true });
+  // Retries cover Windows briefly locking freshly written files (antivirus, a running dev server).
+  rmSync(OUT, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   mkdirSync(OUT, { recursive: true });
 
   // assets: copied verbatim; agents.css gets the gallery's spring curves baked in
@@ -395,6 +397,13 @@ export function build() {
   for (const e of live) {
     const dir = join(SRC, e.id), out = join(OUT, e.id);
     const ctx = { files: [] };
+    if (e.builder === 'block-world') {
+      // A whole sub-site with its own pages, demos and registry: built by its own module.
+      Object.assign(ctx, buildBlockWorld({ entry: e, out, kit: { write, hash, head, top, foot, esc, I, ARROW, install, stepsHtml, assets } }));
+      e.outputFile = ctx.outputFile;
+      ctxs[e.id] = ctx;
+      continue;
+    }
     if (e.manifestPath) {
       const manifestRaw = lf(read(join(dir, e.manifestPath)));
       const m = JSON.parse(manifestRaw);

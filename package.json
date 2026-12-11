@@ -1,10 +1,15 @@
 {
   "name": "design-x-engineering-gallery",
   "private": true,
-  "description": "Design × Engineering gallery. Static site: no dependencies. Scripts are for the Better Agents section only.",
+  "description": "Design × Engineering gallery. Static site: no dependencies. Scripts are for the Agents section only.",
   "scripts": {
     "build:agents": "node better-agents/tools/build.mjs",
     "test": "node --test \"better-agents/test/*.test.mjs\""
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "three": "^0.187.0"
+  }
 }

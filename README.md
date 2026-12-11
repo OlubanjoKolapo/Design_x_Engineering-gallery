@@ -1,6 +1,6 @@
 # Design_x_Engineering-gallery
 
-## Better Agents
+## Agents
 
 Skills and UI libraries for coding agents live at [`agents/`](agents/) (generated). Source, build and tests are in [`better-agents/`](better-agents/):
 

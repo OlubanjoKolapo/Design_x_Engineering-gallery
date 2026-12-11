@@ -21,11 +21,12 @@
  *   manifestPath?: string,      // composable entries: relative to better-agents/<id>/. Gives the configurator.
  *   file?: string,              // single-file entries: relative to better-agents/<id>/ (default <ID>.md)
  *   params?: Record<string, string>, // URL param key per manifest group (share links)
+ *   builder?: 'block-world',    // entries with their own sub-site, built by better-agents/<id>/tools/build.mjs
  * }} Entry
  */
 
 export const settings = {
-  section_name: 'Better Agents',
+  section_name: 'Agents',
   section_subtitle: 'Skills & UI libraries for coding agents',
   section_slug: 'agents',           // relative to the site root, so it works on any host or sub-path
   nav_label: 'Agents',
@@ -68,16 +69,18 @@ export const entries = [
     accent: '#8b7bff',
   },
   {
-    id: 'webgl',
-    name: 'WebGL',
-    kind: 'skill',
-    status: 'soon',
-    tagline: 'Adds WebGL animation to any site.',
-    description: 'A skill that adds shader backgrounds, image distortion and 3D moments to an existing site, with fallbacks and a performance budget.',
+    id: 'block-world',
+    name: 'Block World',
+    kind: 'ui-library',
+    status: 'live',
+    tagline: 'Scroll-driven WebGL scenes built from thousands of blocks.',
+    description: 'One set of rounded blocks that builds your logo, a word, a chart or a map, and folds from one to the next as people scroll. A three.js engine, shape helpers, React components and 2D companions, with a prompt and a brief for your coding agent.',
     preview: { type: 'art', art: 'mesh' },
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z"/><path d="M12 21.2V12m0 0 8-4.6M12 12 4 7.4"/></svg>',
-    href: null,
+    href: 'block-world/',
     accent: '#2fb5a3',
+    isNew: true,
+    builder: 'block-world',
   },
 ];
 

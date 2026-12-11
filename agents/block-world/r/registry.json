@@ -1,0 +1,548 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "block-world",
+  "homepage": "",
+  "items": [
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "block-world",
+      "type": "registry:block",
+      "title": "Block World",
+      "description": "Scroll-driven WebGL scenes built from thousands of blocks: the engine, shape helpers, themes and React components.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "docs": "Block World is installed. The Getting started page shows the first component to write.",
+      "files": [
+        {
+          "path": "registry/block-world/lib/types.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/types.ts"
+        },
+        {
+          "path": "registry/block-world/lib/shader.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/shader.ts"
+        },
+        {
+          "path": "registry/block-world/lib/engine.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/engine.ts"
+        },
+        {
+          "path": "registry/block-world/lib/scroll.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/scroll.ts"
+        },
+        {
+          "path": "registry/block-world/lib/shapes.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/shapes.ts"
+        },
+        {
+          "path": "registry/block-world/lib/from-image.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/from-image.ts"
+        },
+        {
+          "path": "registry/block-world/lib/from-data.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/from-data.ts"
+        },
+        {
+          "path": "registry/block-world/lib/allocate.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/allocate.ts"
+        },
+        {
+          "path": "registry/block-world/lib/themes.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/themes.ts"
+        },
+        {
+          "path": "registry/block-world/lib/pixel-field.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/pixel-field.ts"
+        },
+        {
+          "path": "registry/block-world/lib/pixel-chart.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/pixel-chart.ts"
+        },
+        {
+          "path": "registry/block-world/lib/waffle.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/waffle.ts"
+        },
+        {
+          "path": "registry/block-world/lib/index.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/index.ts"
+        },
+        {
+          "path": "registry/block-world/components/block-world.tsx",
+          "type": "registry:component",
+          "target": "@components/block-world/block-world.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pixel-card",
+      "type": "registry:block",
+      "title": "Pixel Card",
+      "description": "A gradient card with fine lines and a seeded pixel field that fades out before the words.",
+      "files": [
+        {
+          "path": "registry/block-world/lib/pixel-field.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/pixel-field.ts"
+        },
+        {
+          "path": "registry/block-world/components/pixel-card.tsx",
+          "type": "registry:component",
+          "target": "@components/block-world/pixel-card.tsx"
+        },
+        {
+          "path": "registry/block-world/components/block-world.css",
+          "type": "registry:file",
+          "target": "@components/block-world/block-world.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pixel-chart",
+      "type": "registry:block",
+      "title": "Pixel Chart",
+      "description": "A line chart with fading pixel columns beneath it.",
+      "files": [
+        {
+          "path": "registry/block-world/lib/pixel-chart.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/pixel-chart.ts"
+        },
+        {
+          "path": "registry/block-world/components/pixel-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/block-world/pixel-chart.tsx"
+        },
+        {
+          "path": "registry/block-world/components/block-world.css",
+          "type": "registry:file",
+          "target": "@components/block-world/block-world.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "waffle",
+      "type": "registry:block",
+      "title": "Waffle",
+      "description": "A 100-block allocation chart: each block is exactly 1%.",
+      "files": [
+        {
+          "path": "registry/block-world/lib/allocate.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/allocate.ts"
+        },
+        {
+          "path": "registry/block-world/components/waffle.tsx",
+          "type": "registry:component",
+          "target": "@components/block-world/waffle.tsx"
+        },
+        {
+          "path": "registry/block-world/components/block-world.css",
+          "type": "registry:file",
+          "target": "@components/block-world/block-world.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "block-button",
+      "type": "registry:block",
+      "title": "Block Button",
+      "description": "A button where a turned square sweeps across on hover.",
+      "files": [
+        {
+          "path": "registry/block-world/components/block-button.tsx",
+          "type": "registry:component",
+          "target": "@components/block-world/block-button.tsx"
+        },
+        {
+          "path": "registry/block-world/components/block-world.css",
+          "type": "registry:file",
+          "target": "@components/block-world/block-world.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "block-world-paper",
+      "type": "registry:block",
+      "title": "Block World: Paper",
+      "description": "The Block World paper preset with a complete example page to make your own.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "docs": "Block World is installed, with a complete example in components/block-world/examples/paper-world.tsx. Import it on a page, then replace the shapes, colours and copy with your own.",
+      "files": [
+        {
+          "path": "registry/block-world/lib/types.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/types.ts"
+        },
+        {
+          "path": "registry/block-world/lib/shader.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/shader.ts"
+        },
+        {
+          "path": "registry/block-world/lib/engine.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/engine.ts"
+        },
+        {
+          "path": "registry/block-world/lib/scroll.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/scroll.ts"
+        },
+        {
+          "path": "registry/block-world/lib/shapes.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/shapes.ts"
+        },
+        {
+          "path": "registry/block-world/lib/from-image.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/from-image.ts"
+        },
+        {
+          "path": "registry/block-world/lib/from-data.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/from-data.ts"
+        },
+        {
+          "path": "registry/block-world/lib/allocate.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/allocate.ts"
+        },
+        {
+          "path": "registry/block-world/lib/themes.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/themes.ts"
+        },
+        {
+          "path": "registry/block-world/lib/pixel-field.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/pixel-field.ts"
+        },
+        {
+          "path": "registry/block-world/lib/pixel-chart.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/pixel-chart.ts"
+        },
+        {
+          "path": "registry/block-world/lib/waffle.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/waffle.ts"
+        },
+        {
+          "path": "registry/block-world/lib/index.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/index.ts"
+        },
+        {
+          "path": "registry/block-world/components/block-world.tsx",
+          "type": "registry:component",
+          "target": "@components/block-world/block-world.tsx"
+        },
+        {
+          "path": "registry/block-world/components/examples/paper-world.tsx",
+          "type": "registry:component",
+          "target": "@components/block-world/examples/paper-world.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "block-world-night",
+      "type": "registry:block",
+      "title": "Block World: Night",
+      "description": "The Block World night preset with a complete example page to make your own.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "docs": "Block World is installed, with a complete example in components/block-world/examples/night-world.tsx. Import it on a page, then replace the shapes, colours and copy with your own.",
+      "files": [
+        {
+          "path": "registry/block-world/lib/types.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/types.ts"
+        },
+        {
+          "path": "registry/block-world/lib/shader.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/shader.ts"
+        },
+        {
+          "path": "registry/block-world/lib/engine.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/engine.ts"
+        },
+        {
+          "path": "registry/block-world/lib/scroll.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/scroll.ts"
+        },
+        {
+          "path": "registry/block-world/lib/shapes.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/shapes.ts"
+        },
+        {
+          "path": "registry/block-world/lib/from-image.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/from-image.ts"
+        },
+        {
+          "path": "registry/block-world/lib/from-data.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/from-data.ts"
+        },
+        {
+          "path": "registry/block-world/lib/allocate.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/allocate.ts"
+        },
+        {
+          "path": "registry/block-world/lib/themes.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/themes.ts"
+        },
+        {
+          "path": "registry/block-world/lib/pixel-field.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/pixel-field.ts"
+        },
+        {
+          "path": "registry/block-world/lib/pixel-chart.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/pixel-chart.ts"
+        },
+        {
+          "path": "registry/block-world/lib/waffle.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/waffle.ts"
+        },
+        {
+          "path": "registry/block-world/lib/index.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/index.ts"
+        },
+        {
+          "path": "registry/block-world/components/block-world.tsx",
+          "type": "registry:component",
+          "target": "@components/block-world/block-world.tsx"
+        },
+        {
+          "path": "registry/block-world/components/examples/night-world.tsx",
+          "type": "registry:component",
+          "target": "@components/block-world/examples/night-world.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "block-world-editorial",
+      "type": "registry:block",
+      "title": "Block World: Editorial",
+      "description": "The Block World editorial preset with a complete example page to make your own.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "docs": "Block World is installed, with a complete example in components/block-world/examples/editorial-world.tsx. Import it on a page, then replace the shapes, colours and copy with your own.",
+      "files": [
+        {
+          "path": "registry/block-world/lib/types.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/types.ts"
+        },
+        {
+          "path": "registry/block-world/lib/shader.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/shader.ts"
+        },
+        {
+          "path": "registry/block-world/lib/engine.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/engine.ts"
+        },
+        {
+          "path": "registry/block-world/lib/scroll.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/scroll.ts"
+        },
+        {
+          "path": "registry/block-world/lib/shapes.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/shapes.ts"
+        },
+        {
+          "path": "registry/block-world/lib/from-image.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/from-image.ts"
+        },
+        {
+          "path": "registry/block-world/lib/from-data.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/from-data.ts"
+        },
+        {
+          "path": "registry/block-world/lib/allocate.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/allocate.ts"
+        },
+        {
+          "path": "registry/block-world/lib/themes.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/themes.ts"
+        },
+        {
+          "path": "registry/block-world/lib/pixel-field.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/pixel-field.ts"
+        },
+        {
+          "path": "registry/block-world/lib/pixel-chart.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/pixel-chart.ts"
+        },
+        {
+          "path": "registry/block-world/lib/waffle.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/waffle.ts"
+        },
+        {
+          "path": "registry/block-world/lib/index.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/index.ts"
+        },
+        {
+          "path": "registry/block-world/components/block-world.tsx",
+          "type": "registry:component",
+          "target": "@components/block-world/block-world.tsx"
+        },
+        {
+          "path": "registry/block-world/components/examples/editorial-world.tsx",
+          "type": "registry:component",
+          "target": "@components/block-world/examples/editorial-world.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "block-world-terrain",
+      "type": "registry:block",
+      "title": "Block World: Terrain",
+      "description": "The Block World terrain preset with a complete example page to make your own.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "docs": "Block World is installed, with a complete example in components/block-world/examples/terrain-world.tsx. Import it on a page, then replace the shapes, colours and copy with your own.",
+      "files": [
+        {
+          "path": "registry/block-world/lib/types.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/types.ts"
+        },
+        {
+          "path": "registry/block-world/lib/shader.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/shader.ts"
+        },
+        {
+          "path": "registry/block-world/lib/engine.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/engine.ts"
+        },
+        {
+          "path": "registry/block-world/lib/scroll.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/scroll.ts"
+        },
+        {
+          "path": "registry/block-world/lib/shapes.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/shapes.ts"
+        },
+        {
+          "path": "registry/block-world/lib/from-image.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/from-image.ts"
+        },
+        {
+          "path": "registry/block-world/lib/from-data.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/from-data.ts"
+        },
+        {
+          "path": "registry/block-world/lib/allocate.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/allocate.ts"
+        },
+        {
+          "path": "registry/block-world/lib/themes.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/themes.ts"
+        },
+        {
+          "path": "registry/block-world/lib/pixel-field.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/pixel-field.ts"
+        },
+        {
+          "path": "registry/block-world/lib/pixel-chart.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/pixel-chart.ts"
+        },
+        {
+          "path": "registry/block-world/lib/waffle.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/waffle.ts"
+        },
+        {
+          "path": "registry/block-world/lib/index.ts",
+          "type": "registry:lib",
+          "target": "@lib/block-world/index.ts"
+        },
+        {
+          "path": "registry/block-world/components/block-world.tsx",
+          "type": "registry:component",
+          "target": "@components/block-world/block-world.tsx"
+        },
+        {
+          "path": "registry/block-world/components/examples/terrain-world.tsx",
+          "type": "registry:component",
+          "target": "@components/block-world/examples/terrain-world.tsx"
+        }
+      ]
+    }
+  ]
+}
