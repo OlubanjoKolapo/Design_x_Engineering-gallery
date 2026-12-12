@@ -1,0 +1,16 @@
+.glide { position: relative; isolation: isolate; }
+.glide-pill {
+  position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none;
+  border-radius: var(--glide-radius, 10px);
+  opacity: 0; transition: opacity .18s;
+}
+.glide-pill.is-on { opacity: 1; }
+.glide-hover { background: var(--glide-hover, rgba(20, 20, 30, .045)); }
+.glide-select { background: var(--glide-select, rgba(20, 20, 30, .075)); }
+
+/* Rows paint no background of their own: the pills are the only highlight. */
+[data-glide-item] { background: none; transition: color .2s; }
+[data-glide-item]:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+
+/* Dark surfaces */
+[data-theme="dark"] .glide { --glide-hover: rgba(255, 255, 255, .05); --glide-select: rgba(255, 255, 255, .085); }

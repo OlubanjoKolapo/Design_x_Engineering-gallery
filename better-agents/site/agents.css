@@ -230,6 +230,20 @@ a.acard:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .art.mesh::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.13) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.13) 1px, transparent 1px); background-size: 24px 24px; transform: perspective(300px) rotateX(58deg) translateY(30%) scale(1.7); transform-origin: 50% 100%; -webkit-mask: linear-gradient(transparent, #000 60%); mask: linear-gradient(transparent, #000 60%); }
 .art.mesh::before { content: ""; position: absolute; left: 50%; top: 22%; width: 64px; height: 64px; margin-left: -32px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #8f8d88 45%, #2a2a2d 75%); box-shadow: 0 20px 40px -10px rgba(0,0,0,.8); }
 
+/* Glide card: a tiny list where the highlight steps down and the selection follows */
+.glide-art { display: grid; place-items: center; background: radial-gradient(60% 60% at 50% 40%, rgba(255,255,255,.05), transparent 70%), var(--well); }
+.ga-list { --row: 36px; position: relative; width: 66%; padding: 8px; border-radius: 16px; background: #1d1d20; box-shadow: 0 0 0 1px rgba(255,255,255,.07), 0 24px 40px -20px rgba(0,0,0,.9); }
+.ga-list span { position: relative; display: flex; align-items: center; height: var(--row); padding: 0 12px; }
+.ga-list span::before { content: ""; width: 62%; height: 7px; border-radius: 9px; background: #8f8d88; }
+.ga-list span:nth-of-type(2)::before { width: 78%; } .ga-list span:nth-of-type(3)::before { width: 54%; } .ga-list span:nth-of-type(4)::before { width: 70%; }
+.ga-sel, .ga-hov { position: absolute; left: 8px; right: 8px; top: 8px; height: var(--row); border-radius: 10px; }
+.ga-sel { background: rgba(255,255,255,.13); }
+.ga-hov { background: rgba(255,255,255,.07); transform: translateY(200%); }
+.acard.play .ga-hov { animation: ga-hov 4.8s var(--smooth) infinite; }
+.acard.play .ga-sel { animation: ga-sel 4.8s var(--smooth) infinite; }
+@keyframes ga-hov { 0%, 10% { transform: translateY(200%); } 22%, 34% { transform: translateY(300%); } 46%, 78% { transform: translateY(100%); } 92%, 100% { transform: translateY(200%); } }
+@keyframes ga-sel { 0%, 52% { transform: none; } 66%, 84% { transform: translateY(100%); } 98%, 100% { transform: none; } }
+
 /* steps strip */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .steps li { position: relative; padding: 20px 20px 22px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
@@ -276,6 +290,26 @@ a.acard:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .hero-c > div { width: 100%; }
 .hero-c > .hero-stage { align-self: stretch; text-align: left; }
 .hero-stage::before { content: ""; position: absolute; inset: 10px; border-radius: 24px; background: radial-gradient(60% 55% at 50% 40%, rgba(255,255,255,.045), transparent 70%), var(--well); box-shadow: inset 0 1px 12px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.04); }
+
+/* simple entry page: preview, prompt, download */
+.simple .hero-c { padding-top: clamp(20px, 4vh, 44px); }
+.hero-c > .simple-stage { align-self: center; width: 100%; max-width: 760px; height: auto; margin-top: 32px; padding: 44px 24px 26px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.gl-panel { width: min(320px, 100%); padding: 4px 8px 10px; border-radius: 18px; background: #121216; box-shadow: 0 0 0 1px #24242a, 0 30px 60px -30px rgba(0,0,0,.9); --glide-hover: rgba(255,255,255,.05); --glide-select: rgba(255,255,255,.085); }
+.gl-h { margin: 0; padding: 14px 10px 6px; font-size: 13px; font-weight: 500; color: #8f8f99; }
+.gl-row { display: block; width: 100%; padding: 9px 10px; border: 0; border-radius: 10px; text-align: left; font-size: 15px; line-height: 1.5; color: #c9c9d0; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-tap-highlight-color: transparent; }
+.gl-row[aria-current="true"] { color: #f4f4f5; }
+.gl-hint { position: relative; margin: 0; font-size: 14.5px; color: var(--muted); text-align: center; }
+.gl-touch { display: none; }
+@media (hover: none), (pointer: coarse) { .gl-mouse { display: none; } .gl-touch { display: inline; } }
+.simple-use { max-width: 808px; display: grid; gap: 14px; margin-top: 14px; }
+.prompt-card, .dl-card { border-radius: 24px; background: var(--surface); border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 14px 12px 22px; }
+.prompt-head h2, .dl-card h2 { margin: 0; font-size: 16.5px; font-weight: 650; letter-spacing: -.01em; }
+.prompt-text { margin: 0 8px 8px; padding: 18px 16px; max-height: 340px; overflow: auto; border-radius: 17px; background: var(--well); box-shadow: inset 0 1px 12px rgba(0,0,0,.4); font: 13.5px/1.65 var(--mono); color: var(--fg-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+.dl-card { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 18px 18px 18px 22px; }
+.dl-card p { margin: 2px 0 0; font-size: 15px; color: var(--muted); }
+.dl-card .btn { flex: none; }
+@media (max-width: 640px) { .simple ~ .author { position: relative; right: auto; bottom: auto; display: flex; width: max-content; margin: -106px auto 40px; } .hero-c > .simple-stage { padding: 26px 18px 20px; } .dl-card { flex-direction: column; align-items: stretch; } }
 
 /* device frames (the mini app is laid out at a fixed size and scaled into its stage) */
 .stage { position: relative; }

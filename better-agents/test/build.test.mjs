@@ -73,6 +73,15 @@ test('spring tokens are parsed from the feel modules', () => {
   assert.deepEqual(parseTokens(src('modules/feel/snappy.md')).scale, { button: 0.97, card: 0.985, icon: 0.92 });
 });
 
+test('Glide: the brief carries the exact code the preview runs, and the page shows the prompt', () => {
+  const g = (f) => readFileSync(join(ROOT, 'agents', 'glide', f), 'utf8');
+  const md = g('GLIDE.md'), page = g('index.html');
+  assert.ok(md.includes(g('glide.js').trimEnd()) && md.includes(g('glide.css').trimEnd()));
+  assert.ok(!md.includes('{{'), 'every slot is filled');
+  assert.ok(page.includes('Copy prompt') && page.includes('Add the Glide highlight to'));
+  assert.ok(readFileSync(join(ROOT, 'llms.txt'), 'utf8').includes('(agents/glide/GLIDE.md)'));
+});
+
 test('pages, llms.txt and raw links exist', () => {
   for (const f of ['agents/index.html', 'agents/life/index.html', 'agents/life/bundle.js', 'llms.txt']) assert.ok(existsSync(join(ROOT, f)), f);
   const llms = readFileSync(join(ROOT, 'llms.txt'), 'utf8');

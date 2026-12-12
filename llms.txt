@@ -49,4 +49,6 @@ Skills & UI libraries for coding agents: markdown briefs you hand to a coding ag
 - World Class (coming soon): Turns any static website into a world-class design site.
 - [Block World](agents/block-world/): Scroll-driven WebGL scenes built from thousands of blocks.
   - [BLOCK-WORLD.md](agents/block-world/BLOCK-WORLD.md): the brief
+- [Glide](agents/glide/): A list highlight that follows your pointer from row to row.
+  - [GLIDE.md](agents/glide/GLIDE.md): the brief
 <!-- better-agents:end -->

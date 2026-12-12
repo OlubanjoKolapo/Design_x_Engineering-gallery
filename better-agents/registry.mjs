@@ -22,6 +22,8 @@
  *   file?: string,              // single-file entries: relative to better-agents/<id>/ (default <ID>.md)
  *   params?: Record<string, string>, // URL param key per manifest group (share links)
  *   builder?: 'block-world',    // entries with their own sub-site, built by better-agents/<id>/tools/build.mjs
+ *   simple?: { prompt: string, parts: string[], demo: string }, // one short page: preview, prompt, download.
+ *                               // parts are served next to the page and fill {{name}} in the brief; demo is a module in site/.
  * }} Entry
  */
 
@@ -81,6 +83,20 @@ export const entries = [
     accent: '#2fb5a3',
     isNew: true,
     builder: 'block-world',
+  },
+  {
+    id: 'glide',
+    name: 'Glide',
+    kind: 'ui-library',
+    status: 'live',
+    tagline: 'A list highlight that follows your pointer from row to row.',
+    description: 'Hover a row and a soft highlight appears behind it. Move on and it slides along with you. Click, and the selection glides over too.',
+    preview: { type: 'art', art: 'glide' },
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="7" rx="2.5"/><path d="M12 14v6m0 0-2.8-2.8M12 20l2.8-2.8"/></svg>',
+    href: 'glide/',
+    accent: '#6f8cff',
+    isNew: true,
+    simple: { prompt: 'PROMPT.md', parts: ['glide.js', 'glide.css'], demo: 'glide-demo.js' },
   },
 ];
 
