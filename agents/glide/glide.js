@@ -1,8 +1,9 @@
 // Glide: one highlight follows the pointer from row to row, a second one glides to the selected row.
-// No dependencies. Rows opt in with data-glide-item; the selected row is the one with aria-current or aria-selected.
+// No dependencies. Rows opt in with data-glide-item; the selected row is the one with
+// aria-current, aria-selected or aria-pressed. Works in any direction: lists, tabs, toolbars, grids.
 export function glide(list, {
   item = '[data-glide-item]',
-  selected = '[aria-current]:not([aria-current="false"]), [aria-selected="true"]',
+  selected = '[aria-current]:not([aria-current="false"]), [aria-selected="true"], [aria-pressed="true"]',
   hoverSpring = { stiffness: 520, damping: 40 },  // quick: keeps up with the pointer
   selectSpring = { stiffness: 380, damping: 34 }, // heavier: you see it travel
 } = {}) {
@@ -92,7 +93,7 @@ export function glide(list, {
     syncSelected();
     if (records.some((r) => r.type === 'childList')) { watch(); syncLayout(); }
   });
-  changes.observe(list, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-current', 'aria-selected'] });
+  changes.observe(list, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-current', 'aria-selected', 'aria-pressed'] });
   watch();
   syncSelected();
 

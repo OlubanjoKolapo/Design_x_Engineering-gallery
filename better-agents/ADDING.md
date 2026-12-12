@@ -9,7 +9,7 @@ Create `better-agents/<id>/` (the `id` from the registry, for example `world-cla
 - **Single-file skill:** one markdown file named `<ID>.md`, for example `better-agents/world-class/WORLD-CLASS.md`. The page gets Copy prompt, Download and View raw.
 - **Composable:** a `manifest.json` plus a `modules/` folder, shaped like `better-agents/life/` (groups, options, presets, `compose` rules, and an optional `README.md`). The page also gets the configurator, the modules list and a zip.
 
-- **Simple page (one interaction):** like `better-agents/glide/`. A brief (`GLIDE.md`), a short `PROMPT.md` and the code files, plus `simple: { prompt, parts, demo }` in the registry. The page is only a preview, the prompt and a download. Write `{{glide.js}}` in the brief where the code goes; the build fills it in. The preview markup is in `simpleDemos` in `tools/build.mjs`, and its script is in `site/`.
+- **Simple page (one interaction):** like `better-agents/glide/`. A brief (`GLIDE.md`), a short `PROMPT.md` and the code files, plus `simple: { prompt, parts, demo }` in the registry. The page is only a preview, the prompt and a download. Write `{{glide.js}}` in the brief where the code goes; the build fills it in. The preview markup is in `simpleDemos` (and `simpleUses` for more examples) in `tools/build.mjs`, and its script is in `site/`.
 
 ## 2. Flip it live in the registry
 

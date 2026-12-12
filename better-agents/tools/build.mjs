@@ -351,15 +351,61 @@ start(data);
 }
 
 /* ---------------- simple entry page: preview, prompt, download ---------------- */
-const GLIDE_ROWS = [['Today', ['Weekend in Lisbon', 'Why springs feel smooth']], ['Yesterday', ['Case study outline', 'Pitch deck feedback']], ['Previous 7 days', ['Groceries for the week', 'Morning routine ideas', 'Gradient colour palettes']]];
+const GLIDE_CHATS = [
+  ['Today', [
+    ['Weekend in Lisbon', 'Can you help me plan a weekend in Lisbon?', 'I’d split it by neighbourhood: Saturday in Alfama and Baixa for the old town, the viewpoints and a fado dinner. Then Sunday out in Belém for the monastery, the riverside and the custard tarts.'],
+    ['Why springs feel smooth', 'Why do spring animations feel smoother than easing curves?', 'Because they respect velocity. If you interrupt a spring halfway, it bends towards the new target instead of starting again from zero speed.'],
+  ]],
+  ['Yesterday', [
+    ['Case study outline', 'Give me a structure for a design case study.', 'Try five beats: the problem in one sentence, what you learned from people, the key decision, the final design, and the result you can measure. Keep each beat to one screen.'],
+    ['Pitch deck feedback', 'My pitch deck feels long. Where should I cut?', 'Cut anything the investor would ask about anyway. Keep problem, insight, product, traction and the ask.'],
+  ]],
+  ['Previous 7 days', [
+    ['Groceries for the week', 'Make me a simple grocery list for five dinners.', 'Here’s a base: rice, pasta, tortillas, eggs, chicken thighs, chickpeas, spinach, peppers, onions, garlic, lemons, feta and yoghurt.'],
+    ['Morning routine ideas', 'Ideas for a calmer morning routine?', 'Keep your phone in another room until after breakfast, open the curtains first thing, and pick the day’s one important task the night before.'],
+    ['Gradient colour palettes', 'Suggest a warm gradient palette.', 'Coral into orange into gold reads warm and energetic. Add a little lilac for contrast so it doesn’t feel like a sunset poster.'],
+  ]],
+];
 const simpleDemos = {
-  glide: () => `<nav class="gl-panel glide" id="glideDemo" aria-label="Sample chats">
-        ${GLIDE_ROWS.map(([g, rows], gi) => `<div class="gl-group" role="group" aria-labelledby="gl-${gi}"><p class="gl-h" id="gl-${gi}">${esc(g)}</p>${rows.map((r, i) => `<button type="button" class="gl-row" data-glide-item${gi + i === 0 ? ' aria-current="true"' : ''}>${esc(r)}</button>`).join('')}</div>`).join('\n        ')}
-      </nav>
+  glide: () => `<div class="gl-app">
+        <div class="gl-side">
+          <p class="gl-brand"><span class="orb" aria-hidden="true"></span>Halo</p>
+          <nav class="gl-panel glide" id="glideDemo" aria-label="Sample chats">
+            ${GLIDE_CHATS.map(([g, rows], gi) => `<div class="gl-group" role="group" aria-labelledby="gl-${gi}"><p class="gl-h" id="gl-${gi}">${esc(g)}</p>${rows.map(([r], i) => `<button type="button" class="gl-row" data-glide-item${gi + i === 0 ? ' aria-current="true"' : ''}>${esc(r)}</button>`).join('')}</div>`).join('\n            ')}
+          </nav>
+        </div>
+        <div class="gl-main" id="glChats">
+          ${GLIDE_CHATS.flatMap(([, rows]) => rows).map(([t, q, a], i) => `<article${i ? ' hidden' : ''}><h2>${esc(t)}</h2><p class="gl-q">${esc(q)}</p><p class="gl-a">${esc(a)}</p></article>`).join('\n          ')}
+        </div>
+      </div>
       <p class="gl-hint"><span class="gl-mouse">Move down the list, then click a chat.</span><span class="gl-touch">Tap a chat. The hover part needs a mouse or trackpad.</span></p>`,
+};
+const AL = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
+// More uses of the same part: [title, one line, demo]. Wired up by the entry's demo script.
+const simpleUses = {
+  glide: () => [
+    ['Tabs', 'The pill changes width as it moves.', `<div class="gu-tabs">
+          <div class="glide gu-tablist" id="guTabs" role="tablist" aria-label="Trip details">${['Plan', 'Places to eat', 'Budget'].map((t, i) => `<button type="button" role="tab" id="gu-t${i}" aria-controls="gu-p${i}" data-glide-item aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${t}</button>`).join('')}</div>
+${[[['Friday', 'Alfama'], ['Saturday', 'Belém'], ['Sunday', 'Cascais']], [['Breakfast', 'Custard tarts'], ['Lunch', 'Grilled sardines'], ['Dinner', 'Clams and rice']], [['Trams', '€20'], ['Food', '€140'], ['Museums', '€35']]].map((rows, i) => `<dl class="gu-panel" id="gu-p${i}" role="tabpanel" aria-labelledby="gu-t${i}"${i ? ' hidden' : ''}>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`).join('')}
+        </div>`],
+    ['Floating buttons', 'Pick one to align the note.', `<div class="gu-float">
+          <div class="gu-note" id="guNote"><b>Packing list</b><p>Light jacket, good shoes and the film camera. A small umbrella, just in case. Leave some room on the way back for tiles, tinned fish and a bottle of something green.</p></div>
+          <div class="glide gu-bar" id="guBar" role="group" aria-label="Text alignment">${[['left', 'Align left', 'M4 6h16M4 12h10M4 18h13'], ['center', 'Centre', 'M4 6h16M7 12h10M5.5 18h13'], ['right', 'Align right', 'M4 6h16M10 12h10M7 18h13'], ['justify', 'Justify', 'M4 6h16M4 12h16M4 18h16']].map(([v, l, d], i) => `<button type="button" data-glide-item data-align="${v}" aria-pressed="${i === 0}" aria-label="${l}" title="${l}"${i ? ' tabindex="-1"' : ''}>${AL(d)}</button>`).join('')}</div>
+        </div>`],
+    ['Sections', 'Click a link or scroll the text.', `<div class="gu-sections">
+          <nav class="glide gu-links" id="guLinks" aria-label="Sample sections">${['Arrive', 'Stay', 'Eat', 'Go home'].map((t, i) => `<button type="button" data-glide-item${i === 0 ? ' aria-current="true"' : ''}>${t}</button>`).join('')}</nav>
+          <div class="gu-scroll" id="guScroll" tabindex="0" role="region" aria-label="Sample guide">${[['Arrive', 'Take the red metro line from the airport. It’s about 25 minutes to the centre.'], ['Stay', 'Look around Graça. It’s quiet at night and has the best views of the river.'], ['Eat', 'Grilled sardines for lunch, and a custard tart whenever you pass a bakery.'], ['Go home', 'Leave an extra hour on Sunday. The trams are slow and the hills are steep.']].map(([h, p]) => `<section><b>${h}</b><p>${p}</p></section>`).join('')}</div>
+        </div>`],
+    ['Date picker', 'It moves diagonally too.', `<div class="gu-cal">
+          <p class="gu-date" id="guDate" aria-live="polite">Friday 18 December</p>
+          <div class="gu-week" aria-hidden="true">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d) => `<span>${d}</span>`).join('')}</div>
+          <div class="glide gu-days" id="guDays" role="group" aria-label="December 2026">${Array.from({ length: 31 }, (_, i) => `<button type="button" data-glide-item aria-pressed="${i === 17}" aria-label="${i + 1} December"${i === 17 ? '' : ' tabindex="-1"'}${i === 0 ? ' style="grid-column-start:2"' : ''}>${i + 1}</button>`).join('')}</div>
+        </div>`],
+  ],
 };
 function simplePage(e, ctx, assets) {
   const { outputFile, prompt } = ctx;
+  const uses = simpleUses[e.id]?.() || [];
   return `${head({ title: `${e.name} · ${e.tagline.replace(/\.$/, '')} · ${settings.section_name}`, desc: `${e.tagline} ${e.description}`, base: '../', path: `${e.id}/`, assets, og: assets[`og_${e.id}`] ? 'og.jpg' : '', alt: `${e.simple.parts.filter((f) => f.endsWith('.css')).map((f) => `<link rel="stylesheet" href="${f}" />\n`).join('')}<link rel="alternate" type="text/markdown" href="${esc(outputFile)}" title="${esc(outputFile)}" />\n` })}
 <body>
 ${top('../', '../../', 'entry')}
@@ -371,18 +417,28 @@ ${top('../', '../../', 'entry')}
       <p class="sub fade-up">${esc(e.tagline)}</p>
       <p class="lede fade-up">${esc(e.description)}</p>
     </div>
-    <div class="hero-stage simple-stage">
+    <div class="simple-stage">
       ${simpleDemos[e.id]()}
     </div>
   </section>
 
-  <section class="wrap simple-use" aria-labelledby="promptTitle">
+${uses.length ? `  <section class="wrap simple-more" aria-labelledby="usesTitle">
+    <h2 id="usesTitle">More ways to use it</h2>
+    <div class="uses">
+      ${uses.map(([t, d, html]) => `<div class="use">
+        <div class="use-well">${html}</div>
+        <div class="use-cap"><h3>${t}</h3><p>${d}</p></div>
+      </div>`).join('\n      ')}
+    </div>
+  </section>
+
+` : ''}  <section class="wrap simple-use" aria-labelledby="promptTitle">
     <div class="prompt-card">
       <div class="prompt-head"><h2 id="promptTitle">Prompt</h2><button class="btn primary small" type="button" data-act="copy">${I.copy}<span class="t">Copy prompt</span></button></div>
       <pre class="prompt-text" tabindex="0" aria-labelledby="promptTitle">${esc(prompt.trim())}</pre>
     </div>
     <div class="dl-card">
-      <div><h2>${esc(outputFile)}</h2><p>The full code and every setting. Put it in your project, then paste the prompt into your coding agent.</p></div>
+      <div><h2>${esc(outputFile)}</h2><p>The full code, with a section for each use above. Put it in your project, then paste the prompt into your coding agent.</p></div>
       <a class="btn" href="${esc(outputFile)}" download data-act="download">${I.dl}<span>Download ${esc(outputFile)}</span></a>
     </div>
   </section>

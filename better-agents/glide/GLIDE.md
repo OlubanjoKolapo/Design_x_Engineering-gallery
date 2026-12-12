@@ -4,11 +4,13 @@ A list highlight that moves instead of blinking. Hover a row and a soft pill app
 
 You may know it as a sliding highlight, a hover pill, or a shared layout animation (`layoutId` in Motion).
 
-Use it for chat sidebars, navigation, menus, tabs and settings lists. Skip it for long data tables and for lists where several rows can be selected at once.
+Use it for sidebars, tabs, floating buttons, section links, menus and date pickers. They all run on the same code: see "Other places to use it". Skip it for long data tables and for lists where several rows can be selected at once.
+
+This file says "list" and "row" throughout. A row can be a tab, a button, a link or a day in a calendar.
 
 ## For the agent
 
-1. Find the list the user named. If they didn't name one, use the main sidebar or navigation list.
+1. Find the list, tabs or buttons the user named. If they didn't name one, use the main sidebar or navigation list.
 2. Add `glide.js` and `glide.css` below, wherever this codebase keeps shared UI code. In a TypeScript project, save the script as `glide.ts` and add types.
 3. Mark up the list as shown in "Markup", and remove the rows' own hover, active and selected backgrounds.
 4. Map the two colours and the radius to the project's existing tokens. Don't change the layout, spacing, type or copy.
@@ -74,7 +76,82 @@ list.addEventListener('click', (e) => {
 });
 ```
 
-Glide never changes the selection. Your code sets `aria-current` (or `aria-selected` for tabs) and the pill follows, whether the change came from a click, the keyboard or the router.
+Glide never changes the selection. Your code sets `aria-current` (`aria-selected` for tabs, `aria-pressed` for toggle buttons) and the pill follows, whether the change came from a click, the keyboard or the router.
+
+## Other places to use it
+
+The pills spring in x, y, width and height, so nothing in `glide.js` changes. Only the markup and the colours do.
+
+| Use | `glide` goes on | Selected state | Corners and colour |
+|---|---|---|---|
+| Sidebar or menu | the scrolling list | `aria-current="true"` | 10px, soft |
+| Tabs | the `role="tablist"` element | `aria-selected="true"` | Fully round. The selected pill can be solid |
+| Floating buttons | the floating bar | `aria-pressed="true"` | Fully round, soft |
+| Section links | the links' container | `aria-current="true"` | 10px, soft |
+| Date picker | the grid of days | `aria-pressed="true"` | Fully round. The selected pill can be solid |
+
+If only the hover effect is wanted, for example in a menu of actions, never set a selected state. The selected pill stays hidden.
+
+### Tabs
+
+```html
+<div class="glide tabs" role="tablist" aria-label="Billing">
+  <button type="button" role="tab" data-glide-item aria-selected="true">Monthly</button>
+  <button type="button" role="tab" data-glide-item aria-selected="false" tabindex="-1">Yearly</button>
+</div>
+```
+
+```css
+.tabs { --glide-radius: 99px; --glide-select: #ecebe8; display: inline-flex; }
+.tabs [aria-selected="true"] { color: #161617; } /* text on a solid pill needs its own colour */
+```
+
+Left and right arrow keys move between tabs, and only the selected tab is in the Tab order.
+
+### Floating buttons
+
+```html
+<div class="glide floating-bar" role="group" aria-label="Text alignment">
+  <button type="button" data-glide-item aria-pressed="true" aria-label="Align left">…</button>
+  <button type="button" data-glide-item aria-pressed="false" aria-label="Centre">…</button>
+</div>
+```
+
+```css
+/* The bar keeps its own position: absolute or fixed. The pills still work inside it. */
+.glide.floating-bar { position: fixed; bottom: 24px; --glide-radius: 99px; }
+```
+
+### Section links
+
+```js
+let goal = null; // the section a click is heading to
+
+links.addEventListener('click', (e) => {
+  const link = e.target.closest('[data-glide-item]');
+  if (!link) return;
+  e.preventDefault();
+  goal = sectionFor(link);
+  setCurrent(link);                           // the pill leaves at once
+  goal.scrollIntoView({ behavior: 'smooth' }); // use 'auto' under reduced motion
+});
+
+function onScroll() {
+  const now = sectionInView();
+  if (goal && now !== goal) return;           // don't stop at the sections on the way
+  goal = null;
+  setCurrent(linkFor(now));
+}
+
+// The person takes over scrolling: follow them again.
+for (const type of ['wheel', 'touchstart', 'keydown']) addEventListener(type, () => { goal = null; }, { passive: true });
+```
+
+Write `sectionFor`, `linkFor`, `sectionInView` and `setCurrent` to suit the page. `setCurrent` moves `aria-current="true"` from the old link to the new one.
+
+### Date picker
+
+Put `glide` on the grid and `data-glide-item` on each day. The highlight moves diagonally between weeks without extra code. Leave empty cells and other months' days unmarked if they can't be picked.
 
 ## React
 
@@ -113,7 +190,7 @@ In Next.js, the file that uses the hook needs `'use client'`.
 | Option | Default | Use |
 |---|---|---|
 | `item` | `[data-glide-item]` | Selector for rows |
-| `selected` | `aria-current` or `aria-selected` | Selector that marks the selected row |
+| `selected` | `aria-current`, `aria-selected` or `aria-pressed` | Selector that marks the selected row. Glide watches these three attributes, so to use another one, add it to `attributeFilter` too |
 | `hoverSpring` | `{ stiffness: 520, damping: 40 }` | Feel of the hover pill |
 | `selectSpring` | `{ stiffness: 380, damping: 34 }` | Feel of the selected pill |
 
@@ -125,6 +202,7 @@ Set `--glide-hover`, `--glide-select` and `--glide-radius` in CSS for the colour
 - [ ] Move across a group heading: the highlight stays, then glides to the next row.
 - [ ] Leave the list and come back on a different row: the highlight appears there without flying in.
 - [ ] Click two rows quickly: the selected pill changes direction smoothly and lands on the second.
+- [ ] For section links, click the last one from the top: the pill goes straight there without stopping on the way.
 - [ ] Scroll, resize or collapse part of the list: both pills stay on their rows.
 - [ ] Use Tab and Enter: the focus ring is visible and the selected pill follows.
 - [ ] Turn on reduced motion: the pills move instantly.

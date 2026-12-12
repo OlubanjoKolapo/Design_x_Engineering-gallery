@@ -4,18 +4,18 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Glide · A list highlight that follows your pointer from row to row · Agents</title>
-<meta name="description" content="A list highlight that follows your pointer from row to row. Hover a row and a soft highlight appears behind it. Move on and it slides along with you. Click, and the selection glides over too." />
+<title>Glide · A highlight that glides to wherever you point · Agents</title>
+<meta name="description" content="A highlight that glides to wherever you point. For sidebars, tabs, floating buttons, section links and date pickers. Hover, and it follows you from one to the next. Click, and the selection glides over too." />
 <meta name="theme-color" content="#1a1a1b" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Design × Engineering" />
-<meta property="og:title" content="Glide · A list highlight that follows your pointer from row to row · Agents" />
-<meta property="og:description" content="A list highlight that follows your pointer from row to row. Hover a row and a soft highlight appears behind it. Move on and it slides along with you. Click, and the selection glides over too." />
+<meta property="og:title" content="Glide · A highlight that glides to wherever you point · Agents" />
+<meta property="og:description" content="A highlight that glides to wherever you point. For sidebars, tabs, floating buttons, section links and date pickers. Hover, and it follows you from one to the next. Click, and the selection glides over too." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='30%25' r='70%25'%3E%3Cstop offset='0' stop-color='%23ff5b72'/%3E%3Cstop offset='.45' stop-color='%23ff8b3a'/%3E%3Cstop offset='.7' stop-color='%23ffd21c'/%3E%3Cstop offset='1' stop-color='%23b58cf0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='28' fill='url(%23g)'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Sans+3:wght@300..800&display=swap" />
-<link rel="stylesheet" href="../assets/agents.css?v=20d6445a7f" />
+<link rel="stylesheet" href="../assets/agents.css?v=76991c287a" />
 <link rel="stylesheet" href="glide.css" />
 <link rel="alternate" type="text/markdown" href="GLIDE.md" title="GLIDE.md" />
 </head>
@@ -35,23 +35,72 @@
     <div>
       <nav class="crumbs fade-up" aria-label="Breadcrumb"><a href="../">Agents</a><span aria-hidden="true">/</span><span aria-current="page">Glide</span></nav>
       <h1 class="display">Glide<span class="live-dot" aria-hidden="true"></span></h1>
-      <p class="sub fade-up">A list highlight that follows your pointer from row to row.</p>
-      <p class="lede fade-up">Hover a row and a soft highlight appears behind it. Move on and it slides along with you. Click, and the selection glides over too.</p>
+      <p class="sub fade-up">A highlight that glides to wherever you point.</p>
+      <p class="lede fade-up">For sidebars, tabs, floating buttons, section links and date pickers. Hover, and it follows you from one to the next. Click, and the selection glides over too.</p>
     </div>
-    <div class="hero-stage simple-stage">
-      <nav class="gl-panel glide" id="glideDemo" aria-label="Sample chats">
-        <div class="gl-group" role="group" aria-labelledby="gl-0"><p class="gl-h" id="gl-0">Today</p><button type="button" class="gl-row" data-glide-item aria-current="true">Weekend in Lisbon</button><button type="button" class="gl-row" data-glide-item>Why springs feel smooth</button></div>
-        <div class="gl-group" role="group" aria-labelledby="gl-1"><p class="gl-h" id="gl-1">Yesterday</p><button type="button" class="gl-row" data-glide-item>Case study outline</button><button type="button" class="gl-row" data-glide-item>Pitch deck feedback</button></div>
-        <div class="gl-group" role="group" aria-labelledby="gl-2"><p class="gl-h" id="gl-2">Previous 7 days</p><button type="button" class="gl-row" data-glide-item>Groceries for the week</button><button type="button" class="gl-row" data-glide-item>Morning routine ideas</button><button type="button" class="gl-row" data-glide-item>Gradient colour palettes</button></div>
-      </nav>
+    <div class="simple-stage">
+      <div class="gl-app">
+        <div class="gl-side">
+          <p class="gl-brand"><span class="orb" aria-hidden="true"></span>Halo</p>
+          <nav class="gl-panel glide" id="glideDemo" aria-label="Sample chats">
+            <div class="gl-group" role="group" aria-labelledby="gl-0"><p class="gl-h" id="gl-0">Today</p><button type="button" class="gl-row" data-glide-item aria-current="true">Weekend in Lisbon</button><button type="button" class="gl-row" data-glide-item>Why springs feel smooth</button></div>
+            <div class="gl-group" role="group" aria-labelledby="gl-1"><p class="gl-h" id="gl-1">Yesterday</p><button type="button" class="gl-row" data-glide-item>Case study outline</button><button type="button" class="gl-row" data-glide-item>Pitch deck feedback</button></div>
+            <div class="gl-group" role="group" aria-labelledby="gl-2"><p class="gl-h" id="gl-2">Previous 7 days</p><button type="button" class="gl-row" data-glide-item>Groceries for the week</button><button type="button" class="gl-row" data-glide-item>Morning routine ideas</button><button type="button" class="gl-row" data-glide-item>Gradient colour palettes</button></div>
+          </nav>
+        </div>
+        <div class="gl-main" id="glChats">
+          <article><h2>Weekend in Lisbon</h2><p class="gl-q">Can you help me plan a weekend in Lisbon?</p><p class="gl-a">I’d split it by neighbourhood: Saturday in Alfama and Baixa for the old town, the viewpoints and a fado dinner. Then Sunday out in Belém for the monastery, the riverside and the custard tarts.</p></article>
+          <article hidden><h2>Why springs feel smooth</h2><p class="gl-q">Why do spring animations feel smoother than easing curves?</p><p class="gl-a">Because they respect velocity. If you interrupt a spring halfway, it bends towards the new target instead of starting again from zero speed.</p></article>
+          <article hidden><h2>Case study outline</h2><p class="gl-q">Give me a structure for a design case study.</p><p class="gl-a">Try five beats: the problem in one sentence, what you learned from people, the key decision, the final design, and the result you can measure. Keep each beat to one screen.</p></article>
+          <article hidden><h2>Pitch deck feedback</h2><p class="gl-q">My pitch deck feels long. Where should I cut?</p><p class="gl-a">Cut anything the investor would ask about anyway. Keep problem, insight, product, traction and the ask.</p></article>
+          <article hidden><h2>Groceries for the week</h2><p class="gl-q">Make me a simple grocery list for five dinners.</p><p class="gl-a">Here’s a base: rice, pasta, tortillas, eggs, chicken thighs, chickpeas, spinach, peppers, onions, garlic, lemons, feta and yoghurt.</p></article>
+          <article hidden><h2>Morning routine ideas</h2><p class="gl-q">Ideas for a calmer morning routine?</p><p class="gl-a">Keep your phone in another room until after breakfast, open the curtains first thing, and pick the day’s one important task the night before.</p></article>
+          <article hidden><h2>Gradient colour palettes</h2><p class="gl-q">Suggest a warm gradient palette.</p><p class="gl-a">Coral into orange into gold reads warm and energetic. Add a little lilac for contrast so it doesn’t feel like a sunset poster.</p></article>
+        </div>
+      </div>
       <p class="gl-hint"><span class="gl-mouse">Move down the list, then click a chat.</span><span class="gl-touch">Tap a chat. The hover part needs a mouse or trackpad.</span></p>
+    </div>
+  </section>
+
+  <section class="wrap simple-more" aria-labelledby="usesTitle">
+    <h2 id="usesTitle">More ways to use it</h2>
+    <div class="uses">
+      <div class="use">
+        <div class="use-well"><div class="gu-tabs">
+          <div class="glide gu-tablist" id="guTabs" role="tablist" aria-label="Trip details"><button type="button" role="tab" id="gu-t0" aria-controls="gu-p0" data-glide-item aria-selected="true">Plan</button><button type="button" role="tab" id="gu-t1" aria-controls="gu-p1" data-glide-item aria-selected="false" tabindex="-1">Places to eat</button><button type="button" role="tab" id="gu-t2" aria-controls="gu-p2" data-glide-item aria-selected="false" tabindex="-1">Budget</button></div>
+<dl class="gu-panel" id="gu-p0" role="tabpanel" aria-labelledby="gu-t0"><div><dt>Friday</dt><dd>Alfama</dd></div><div><dt>Saturday</dt><dd>Belém</dd></div><div><dt>Sunday</dt><dd>Cascais</dd></div></dl><dl class="gu-panel" id="gu-p1" role="tabpanel" aria-labelledby="gu-t1" hidden><div><dt>Breakfast</dt><dd>Custard tarts</dd></div><div><dt>Lunch</dt><dd>Grilled sardines</dd></div><div><dt>Dinner</dt><dd>Clams and rice</dd></div></dl><dl class="gu-panel" id="gu-p2" role="tabpanel" aria-labelledby="gu-t2" hidden><div><dt>Trams</dt><dd>€20</dd></div><div><dt>Food</dt><dd>€140</dd></div><div><dt>Museums</dt><dd>€35</dd></div></dl>
+        </div></div>
+        <div class="use-cap"><h3>Tabs</h3><p>The pill changes width as it moves.</p></div>
+      </div>
+      <div class="use">
+        <div class="use-well"><div class="gu-float">
+          <div class="gu-note" id="guNote"><b>Packing list</b><p>Light jacket, good shoes and the film camera. A small umbrella, just in case. Leave some room on the way back for tiles, tinned fish and a bottle of something green.</p></div>
+          <div class="glide gu-bar" id="guBar" role="group" aria-label="Text alignment"><button type="button" data-glide-item data-align="left" aria-pressed="true" aria-label="Align left" title="Align left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg></button><button type="button" data-glide-item data-align="center" aria-pressed="false" aria-label="Centre" title="Centre" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M5.5 18h13"/></svg></button><button type="button" data-glide-item data-align="right" aria-pressed="false" aria-label="Align right" title="Align right" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M10 12h10M7 18h13"/></svg></button><button type="button" data-glide-item data-align="justify" aria-pressed="false" aria-label="Justify" title="Justify" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
+        </div></div>
+        <div class="use-cap"><h3>Floating buttons</h3><p>Pick one to align the note.</p></div>
+      </div>
+      <div class="use">
+        <div class="use-well"><div class="gu-sections">
+          <nav class="glide gu-links" id="guLinks" aria-label="Sample sections"><button type="button" data-glide-item aria-current="true">Arrive</button><button type="button" data-glide-item>Stay</button><button type="button" data-glide-item>Eat</button><button type="button" data-glide-item>Go home</button></nav>
+          <div class="gu-scroll" id="guScroll" tabindex="0" role="region" aria-label="Sample guide"><section><b>Arrive</b><p>Take the red metro line from the airport. It’s about 25 minutes to the centre.</p></section><section><b>Stay</b><p>Look around Graça. It’s quiet at night and has the best views of the river.</p></section><section><b>Eat</b><p>Grilled sardines for lunch, and a custard tart whenever you pass a bakery.</p></section><section><b>Go home</b><p>Leave an extra hour on Sunday. The trams are slow and the hills are steep.</p></section></div>
+        </div></div>
+        <div class="use-cap"><h3>Sections</h3><p>Click a link or scroll the text.</p></div>
+      </div>
+      <div class="use">
+        <div class="use-well"><div class="gu-cal">
+          <p class="gu-date" id="guDate" aria-live="polite">Friday 18 December</p>
+          <div class="gu-week" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+          <div class="glide gu-days" id="guDays" role="group" aria-label="December 2026"><button type="button" data-glide-item aria-pressed="false" aria-label="1 December" tabindex="-1" style="grid-column-start:2">1</button><button type="button" data-glide-item aria-pressed="false" aria-label="2 December" tabindex="-1">2</button><button type="button" data-glide-item aria-pressed="false" aria-label="3 December" tabindex="-1">3</button><button type="button" data-glide-item aria-pressed="false" aria-label="4 December" tabindex="-1">4</button><button type="button" data-glide-item aria-pressed="false" aria-label="5 December" tabindex="-1">5</button><button type="button" data-glide-item aria-pressed="false" aria-label="6 December" tabindex="-1">6</button><button type="button" data-glide-item aria-pressed="false" aria-label="7 December" tabindex="-1">7</button><button type="button" data-glide-item aria-pressed="false" aria-label="8 December" tabindex="-1">8</button><button type="button" data-glide-item aria-pressed="false" aria-label="9 December" tabindex="-1">9</button><button type="button" data-glide-item aria-pressed="false" aria-label="10 December" tabindex="-1">10</button><button type="button" data-glide-item aria-pressed="false" aria-label="11 December" tabindex="-1">11</button><button type="button" data-glide-item aria-pressed="false" aria-label="12 December" tabindex="-1">12</button><button type="button" data-glide-item aria-pressed="false" aria-label="13 December" tabindex="-1">13</button><button type="button" data-glide-item aria-pressed="false" aria-label="14 December" tabindex="-1">14</button><button type="button" data-glide-item aria-pressed="false" aria-label="15 December" tabindex="-1">15</button><button type="button" data-glide-item aria-pressed="false" aria-label="16 December" tabindex="-1">16</button><button type="button" data-glide-item aria-pressed="false" aria-label="17 December" tabindex="-1">17</button><button type="button" data-glide-item aria-pressed="true" aria-label="18 December">18</button><button type="button" data-glide-item aria-pressed="false" aria-label="19 December" tabindex="-1">19</button><button type="button" data-glide-item aria-pressed="false" aria-label="20 December" tabindex="-1">20</button><button type="button" data-glide-item aria-pressed="false" aria-label="21 December" tabindex="-1">21</button><button type="button" data-glide-item aria-pressed="false" aria-label="22 December" tabindex="-1">22</button><button type="button" data-glide-item aria-pressed="false" aria-label="23 December" tabindex="-1">23</button><button type="button" data-glide-item aria-pressed="false" aria-label="24 December" tabindex="-1">24</button><button type="button" data-glide-item aria-pressed="false" aria-label="25 December" tabindex="-1">25</button><button type="button" data-glide-item aria-pressed="false" aria-label="26 December" tabindex="-1">26</button><button type="button" data-glide-item aria-pressed="false" aria-label="27 December" tabindex="-1">27</button><button type="button" data-glide-item aria-pressed="false" aria-label="28 December" tabindex="-1">28</button><button type="button" data-glide-item aria-pressed="false" aria-label="29 December" tabindex="-1">29</button><button type="button" data-glide-item aria-pressed="false" aria-label="30 December" tabindex="-1">30</button><button type="button" data-glide-item aria-pressed="false" aria-label="31 December" tabindex="-1">31</button></div>
+        </div></div>
+        <div class="use-cap"><h3>Date picker</h3><p>It moves diagonally too.</p></div>
+      </div>
     </div>
   </section>
 
   <section class="wrap simple-use" aria-labelledby="promptTitle">
     <div class="prompt-card">
       <div class="prompt-head"><h2 id="promptTitle">Prompt</h2><button class="btn primary small" type="button" data-act="copy"><span class="ic-swap" aria-hidden="true"><svg class="ic-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5 10 17l8.5-9.5"/></svg></span><span class="t">Copy prompt</span></button></div>
-      <pre class="prompt-text" tabindex="0" aria-labelledby="promptTitle">Add the Glide highlight to [the chat sidebar, or name your list].
+      <pre class="prompt-text" tabindex="0" aria-labelledby="promptTitle">Add the Glide highlight to [my sidebar, tabs, floating buttons, section links or date picker: say which].
 
 If GLIDE.md is in this repo, read it first and use its code as written. If it isn't, build from this description.
 
@@ -64,14 +113,16 @@ How to build it:
 - Drive position and size with live springs, not CSS easing, so a pill keeps its velocity when it's redirected halfway. Hover: stiffness 520, damping 40. Selected: stiffness 380, damping 34. Mass 1.
 - When the pointer enters the list, the hover pill appears in place and fades in over 180 ms. It only slides between rows. When the pointer leaves, it fades out where it is.
 - Over headings and gaps, the hover pill waits on the last row.
-- Take the selected row from aria-current or aria-selected, so clicks, the keyboard and routing all move it.
+- Take the selected row from aria-current, aria-selected or aria-pressed, so clicks, the keyboard and routing all move it.
+- A &quot;row&quot; can be a tab, a button, a link or a day. The pills animate x, y, width and height, so the same code works in every direction.
+- For section links, clicking a link selects it straight away. Ignore scroll updates until the page reaches that section, so the pill doesn't stop at every section on the way.
 - Ignore touch for hover. Under reduced motion, move the pills instantly. Keep a visible focus ring.
 - The pills stay on their rows when the list scrolls, resizes or collapses.
 
-Use my existing colours and corner radius, and don't change anything else about the list. When you're done, tell me which files changed and how to try it.</pre>
+Use my existing colours and corner radius, and don't change anything else about the component. When you're done, tell me which files changed and how to try it.</pre>
     </div>
     <div class="dl-card">
-      <div><h2>GLIDE.md</h2><p>The full code and every setting. Put it in your project, then paste the prompt into your coding agent.</p></div>
+      <div><h2>GLIDE.md</h2><p>The full code, with a section for each use above. Put it in your project, then paste the prompt into your coding agent.</p></div>
       <a class="btn" href="GLIDE.md" download data-act="download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span>Download GLIDE.md</span></a>
     </div>
   </section>
@@ -89,8 +140,8 @@ Use my existing colours and corner radius, and don't change anything else about 
 </a>
 <script type="module">
 import { startSimple } from '../assets/simple.js?v=a50f2305bf';
-import '../assets/glide-demo.js?v=076b734341';
-import data from './bundle.js?v=0f7466cba2';
+import '../assets/glide-demo.js?v=b70fc269a6';
+import data from './bundle.js?v=6f63d89c7e';
 startSimple(data);
 </script>
 </body>
