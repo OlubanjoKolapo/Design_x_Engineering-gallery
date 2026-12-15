@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Google Stride · a running concept for Google Maps</title>
+<meta name="description" content="What if your runs lived in Google Maps? A concept that adds a Run mode, live tracking and a track record to the app you already have open." />
+<meta name="theme-color" content="#0c0d0f" />
+<meta property="og:title" content="Google Stride" />
+<meta property="og:description" content="What if your runs lived in Google Maps? An unofficial concept." />
+<meta property="og:image" content="../assets/covers/stride.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231b2a3f'/%3E%3Cpath d='M14 46c10 0 8-14 18-14s8-14 18-14' fill='none' stroke='%23c8f560' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap" />
+<link rel="modulepreload" href="vendor/maplibre/maplibre-gl.mjs" />
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css" />
+<link rel="stylesheet" href="app.css" />
+<script>
+  // On a computer the phone keeps its real size and shape, scaled evenly to fit the window.
+  { const fit = () => { const k = matchMedia('(min-width: 601px) and (min-height: 521px)').matches ? Math.min(1, (innerHeight - 40) / 910, (innerWidth - 40) / 430) : 1; window.__k = k; document.documentElement.style.setProperty('--k', k); }; fit(); addEventListener('resize', fit); }
+</script>
+</head>
+<body>
+<main class="stage">
+  <section class="about" aria-label="About this concept">
+    <h1>Google Stride</h1>
+    <p class="about-lede">What if your runs lived in Google Maps?</p>
+    <ul class="tries" id="tries"></ul>
+    <p class="about-note">An unofficial concept, not made by Google. The map, roads and hills are real. GPS, past runs and Ask Maps answers are simulated.</p>
+  </section>
+
+  <div class="phone">
+   <div class="frame">
+    <div class="screen" id="screen" data-state="explore">
+      <div id="map" aria-label="Map of Kigali"></div>
+      <div class="shade" aria-hidden="true"></div>
+
+      <div class="status" aria-hidden="true"><span id="statusTime">10:16</span><span class="status-r"><svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.500" y="5.500" width="3" height="6.500" rx="1"/><rect x="9" y="3" width="3" height="9" rx="1"/><rect x="13.500" y="0" width="3" height="12" rx="1"/></svg><svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x=".500" y=".500" width="20" height="11" rx="3.500" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="14" height="8" rx="2" fill="currentColor"/><rect x="21.500" y="4" width="1.800" height="4" rx=".900" fill="currentColor" opacity=".6"/></svg></span></div>
+
+      <!-- search + chips -->
+      <div class="top" id="top">
+        <div class="bar">
+          <button class="bar-main" id="openSearch" type="button"><svg class="logo" viewBox="0 0 24 32" width="20" height="27" aria-hidden="true"><defs><clipPath id="lg"><path d="M12 1.500A10.500 10.500 0 0 0 1.500 12c0 7.200 7.600 10.400 9.300 17.400.300 1.400.700 2.100 1.200 2.100s.900-.700 1.200-2.100C14.900 22.400 22.500 19.200 22.500 12A10.500 10.500 0 0 0 12 1.500Z"/></clipPath></defs><g clip-path="url(#lg)"><path d="M0 0h24v32H0z" fill="#34a853"/><path d="M-2 14 12-2h14v6L4 26z" fill="#fbbc04"/><path d="M-2 14 10-2h16L3 20z" fill="#ea4335"/><path d="M8-2h18v10L12 14z" fill="#4285f4"/></g><circle cx="12" cy="12" r="4" fill="#303030"/></svg><span id="barText">Search here</span></button>
+          <button class="ic" id="micBtn" type="button" aria-label="Ask Maps by voice"></button>
+          <button class="avatar" id="avatarBtn" type="button" aria-label="Your profile"><span>K</span></button>
+          <button class="ic" id="barClose" data-back type="button" aria-label="Close place"></button>
+        </div>
+        <div class="chips hscroll" id="chips"></div>
+      </div>
+
+      <!-- floating map buttons -->
+      <div class="controls" id="controls">
+        <button class="round" id="layersBtn" type="button" aria-label="Map layers" aria-expanded="false"></button>
+        <button class="round" id="compass" type="button" aria-label="Point north"><svg viewBox="0 0 40 40" width="40" height="40"><g id="needle"><path d="M20 7 24.800 20H15.200z" fill="#ea4335"/><path d="M20 33 15.200 20h9.600z" fill="#e8eaed"/></g></svg></button>
+        <span class="grow"></span>
+        <button class="round" id="locate" type="button" aria-label="Go to your location"></button>
+        <button class="fab" id="dirBtn" type="button" aria-label="Directions"></button>
+      </div>
+      <div class="layers" id="layers" role="group" aria-label="Map layers" inert></div>
+
+      <!-- directions header -->
+      <div class="trip" id="trip" inert>
+        <button class="ic" data-back type="button" aria-label="Back"></button>
+        <div class="trip-ends"><span><i class="end-a"></i><b id="tripFrom">Your location</b></span><span><i class="end-b"></i><b id="tripTo"></b></span></div>
+      </div>
+
+      <!-- live run header -->
+      <div class="turns" id="turns" inert>
+        <div class="turn-card"><span class="turn-ic" id="turnIcon"></span><span class="turn-tx"><small id="turnIn"></small><b id="turnStreet"></b></span><button class="gem" id="runAsk" type="button" aria-label="Ask Maps"></button></div>
+        <div class="turn-next" id="turnNext"></div>
+      </div>
+      <button class="sim" id="sim" type="button" inert></button>
+      <div class="run-side" id="runSide" inert>
+        <button class="round dark" id="sound" type="button" aria-label="Spoken splits" aria-pressed="false"></button>
+      </div>
+      <button class="recenter" id="recenter" type="button" inert></button>
+      <div class="moment" id="moment" role="status"></div>
+
+      <!-- sheets -->
+      <section class="sheet" id="sheetHome" aria-label="Explore nearby"><button class="grab" type="button" aria-label="Expand or collapse"></button><div class="sheet-body" id="homeBody"></div></section>
+      <section class="sheet" id="sheetPlace" aria-label="Place"><button class="grab" type="button" aria-label="Expand or collapse"></button><div class="sheet-body" id="placeBody"></div></section>
+      <section class="sheet" id="sheetTrip" aria-label="Directions"><button class="grab" type="button" aria-label="Expand or collapse"></button><div class="sheet-body" id="tripBody"></div><div class="sheet-foot" id="tripFoot"></div></section>
+      <section class="sheet black" id="sheetRun" aria-label="Your run"><button class="grab" type="button" aria-label="Show more or fewer stats"></button><div class="sheet-body" id="runBody"></div></section>
+      <section class="sheet" id="sheetDone" aria-label="Run summary"><button class="grab" type="button" aria-label="Expand or collapse"></button><div class="sheet-body" id="doneBody"></div><div class="sheet-foot" id="doneFoot"></div></section>
+      <section class="sheet" id="sheetYou" aria-label="You"><button class="grab" type="button" aria-label="Expand or collapse"></button><div class="sheet-body" id="youBody"></div></section>
+      <section class="sheet" id="sheetGive" aria-label="Contribute"><button class="grab" type="button" aria-label="Expand or collapse"></button><div class="sheet-body" id="giveBody"></div></section>
+      <section class="sheet" id="sheetMe" aria-label="Your profile"><button class="grab" type="button" aria-label="Expand or collapse"></button><div class="sheet-body" id="meBody"></div></section>
+
+      <nav class="tabs" id="tabs" aria-label="Main"></nav>
+
+      <!-- full-screen layers -->
+      <div class="finder" id="finder" role="dialog" aria-label="Search" inert>
+        <div class="finder-bar"><button class="ic" id="finderBack" type="button" aria-label="Back"></button><input id="q" type="search" placeholder="Search here" autocomplete="off" enterkeyhint="search" aria-label="Search for a place" /><button class="ic" id="qClear" type="button" aria-label="Clear"></button></div>
+        <div class="finder-list" id="finderList"></div>
+      </div>
+
+      <div class="ask" id="ask" role="dialog" aria-label="Ask Maps" inert>
+        <div class="ask-top"><button class="ic" id="askClose" type="button" aria-label="Close"></button><b>Ask Maps</b></div>
+        <div class="ask-log" id="askLog" aria-live="polite"></div>
+        <div class="ask-foot"><div class="ask-hints" id="askHints"></div>
+          <form class="ask-bar" id="askForm"><input id="askIn" autocomplete="off" placeholder="Ask about a place or a run" aria-label="Ask Maps" enterkeyhint="send" /><button class="ask-mic" id="askMic" type="button" aria-label="Speak"></button></form></div>
+      </div>
+      <div class="glow" id="glow" aria-hidden="true"><i></i><i></i></div>
+
+      <div class="count" id="count" aria-live="assertive"></div>
+      <div class="toast" id="toast" role="status"></div>
+      <button class="credit" id="credit" type="button" aria-label="Map data credits">© OpenStreetMap</button>
+    </div>
+    <i class="cam" aria-hidden="true"></i><i class="gesture" aria-hidden="true"></i>
+   </div>
+  </div>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
