@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Whisper · Live call demo</title>
+<meta name="description" content="A simulated sales call with Whisper, an AI agent that lives in your Dynamic Island.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-30 -30 60 60'%3E%3Crect x='-29' y='-17' width='58' height='34' rx='17' fill='%2307060d'/%3E%3Crect x='-11.2' y='-6.2' width='5.4' height='12.4' rx='2.7' fill='%23f4f2ff'/%3E%3Crect x='5.8' y='-6.2' width='5.4' height='12.4' rx='2.7' fill='%23f4f2ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="whisper.css">
+<link rel="stylesheet" href="rooms.css">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: var(--font); color: var(--ink); background: #fafaff; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+.screen {
+  position: relative; height: 100vh; min-height: 660px; overflow: hidden;
+  background:
+    radial-gradient(55% 60% at 8% 0%, #e6eaff 0, transparent 70%),
+    radial-gradient(45% 55% at 100% 10%, #f1e6ff 0, transparent 70%),
+    radial-gradient(70% 60% at 55% 105%, #d9d3ff 0, transparent 72%),
+    #fafaff;
+}
+.waves { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.waves path { fill: none; stroke: #fff; stroke-width: 1.4; opacity: .9; }
+
+/* Menu bar: the island hangs from it like a notch */
+.menubar {
+  position: absolute; inset: 0 0 auto; height: 40px; z-index: 20;
+  display: flex; align-items: center; gap: 14px; padding: 0 18px;
+  background: rgba(255, 255, 255, .5); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(19, 17, 46, .06); font-size: 13px; font-weight: 600;
+}
+.brand { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); text-decoration: none; font-weight: 800; font-size: 14px; }
+.tag { font-size: 12px; font-weight: 600; color: var(--l7); background: var(--l2); padding: 3px 9px; border-radius: 999px; }
+.menubar .right { margin-left: auto; display: flex; gap: 16px; align-items: center; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.menubar a.back { color: var(--ink2); text-decoration: none; }
+.menubar a.back:hover { color: var(--ink); }
+
+#isl { top: 0; }
+
+.desk {
+  position: absolute; top: 96px; left: 32px; right: 32px; bottom: 100px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 20px;
+}
+
+/* Log */
+.log {
+  display: flex; flex-direction: column; min-height: 0; border-radius: 26px; overflow: hidden;
+  background: rgba(255, 255, 255, .66); -webkit-backdrop-filter: blur(22px) saturate(1.3); backdrop-filter: blur(22px) saturate(1.3);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .9), 0 30px 80px -40px rgba(40, 30, 130, .35);
+}
+.log header { flex: none; padding: 20px 20px 14px; border-bottom: 1px solid var(--line); }
+.lh-top { display: flex; align-items: center; gap: 10px; }
+.log h2 { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; }
+.lstat { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--l1); color: var(--ink2); font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lstat i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink3); }
+.lstat.live { background: #e9f8ef; color: #136c3a; }
+.lstat.live i { background: #1fa95b; box-shadow: 0 0 0 0 rgba(31, 169, 91, .5); animation: live 1.6s ease-out infinite; }
+@keyframes live { to { box-shadow: 0 0 0 7px rgba(31, 169, 91, 0); } }
+.lcount { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 14px; border-radius: 14px; background: rgba(255, 255, 255, .7); box-shadow: 0 0 0 1px var(--line); }
+.lcount span { padding: 8px 12px; font-size: 11.5px; color: var(--ink3); line-height: 1.25; }
+.lcount span + span { border-left: 1px solid var(--line); }
+.lcount b { display: block; font-size: 17px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+
+.log ol {
+  list-style: none; margin: 0; padding: 0 16px 22px; overflow: auto; flex: 1; display: flex; flex-direction: column; scroll-behavior: smooth;
+  scrollbar-width: thin; scrollbar-color: var(--l4) transparent;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), transparent);
+          mask-image: linear-gradient(#000 calc(100% - 24px), transparent);
+}
+.log ol::-webkit-scrollbar { width: 6px; }
+.log ol::-webkit-scrollbar-thumb { background: var(--l4); border-radius: 3px; }
+.log ol::-webkit-scrollbar-track { background: transparent; }
+.log li { position: relative; display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 7px 0; animation: li .5s var(--spring); }
+@keyframes li { from { opacity: 0; transform: translateY(8px); } }
+/* the rail: a hairline through the nodes, broken at each phase header */
+.log li:not(.div)::before { content: ''; position: absolute; left: 13.5px; top: 0; bottom: 0; width: 1px; background: var(--l3); }
+.log li.div + li::before { top: 18px; }
+.log li:last-child::before { bottom: calc(100% - 18px); }
+.log li .ic { position: relative; z-index: 1; width: 28px; height: 28px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 1px var(--line), 0 0 0 4px rgba(250, 249, 255, .9); }
+.log li .ic .bi { width: 15px; height: 15px; }
+.log li .ic .ph { width: 15px; height: 15px; color: var(--ink2); }
+.log li.whisper .ic { background: var(--black); box-shadow: 0 0 0 4px rgba(250, 249, 255, .9), 0 6px 16px -4px rgba(91, 75, 230, .55); }
+.log li.whisper .ic .ph { color: #fff; }
+.lt { min-width: 0; padding-top: 1px; }
+.lt-h { display: flex; align-items: baseline; gap: 8px; }
+.log li b { font-size: 13px; font-weight: 700; line-height: 1.35; min-width: 0; }
+.log li time { margin-left: auto; flex: none; font-size: 11px; font-weight: 600; color: var(--ink3); font-variant-numeric: tabular-nums; }
+.lt-o { display: block; margin-top: 1px; font-size: 12.5px; color: var(--ink2); line-height: 1.4; }
+.log li.whisper b { color: var(--l7); }
+.log li.whisper .lt-o {
+  margin-top: 6px; padding: 9px 12px; border-radius: 4px 14px 14px 14px; font-size: 13px; font-weight: 600; color: var(--ink);
+  background: linear-gradient(160deg, #fff, var(--l1)); box-shadow: 0 0 0 1px var(--l3), 0 10px 24px -16px rgba(60, 40, 160, .5);
+}
+.log li.pending b {
+  background: linear-gradient(90deg, var(--ink3) 0%, var(--ink) 45%, var(--l6) 50%, var(--ink) 55%, var(--ink3) 100%);
+  background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 1.8s linear infinite;
+}
+.log li.div {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 16px 0 8px; margin: 0 -2px;
+  font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); animation: none;
+  background: linear-gradient(#f8f7fe 72%, rgba(248, 247, 254, 0));
+}
+.log li.div::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.log .empty { padding: 18px 0; font-size: 13px; color: var(--ink3); }
+
+.askbox { flex: none; padding: 14px 16px 16px; border-top: 1px solid var(--line); background: rgba(255, 255, 255, .72); }
+.ask-h { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; }
+.ask-h .wmark { width: 18px; height: 18px; }
+.ask-pv { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; color: var(--ink3); }
+.ask-pv .ph { width: 14px; height: 14px; }
+.ask { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; transition: opacity .3s; }
+.ask .chip {
+  justify-content: flex-start; gap: 9px; height: auto; min-height: 38px; padding: 8px 12px; border-radius: 12px; text-align: left;
+  font-size: 12.5px; font-weight: 600; line-height: 1.3; background: #fff; border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(19, 17, 46, .04);
+}
+.ask .chip .ph { width: 16px; height: 16px; flex: none; color: var(--l7); }
+.ask .chip:hover { border-color: var(--l4); transform: translateY(-1px); }
+.ask .chip.wait { color: var(--ink3); pointer-events: none; }
+.ask-note { margin: 9px 2px 0; font-size: 11.5px; color: var(--ink3); }
+body.p-during .ask-note { display: none; }
+body:not(.p-during) .ask { opacity: .45; pointer-events: none; }
+
+/* App chooser */
+.pick {
+  position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px;
+  background: rgba(247, 246, 255, .62); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+  transition: opacity .45s, visibility .45s;
+}
+.pick[hidden] { display: grid; opacity: 0; visibility: hidden; pointer-events: none; }
+.pick-card {
+  width: min(620px, 100%); padding: 34px 34px 26px; border-radius: 32px; background: #fff; text-align: center;
+  box-shadow: 0 0 0 1px var(--line), 0 40px 100px -40px rgba(40, 30, 130, .45);
+  transition: transform .6s var(--spring);
+}
+.pick[hidden] .pick-card { transform: translateY(16px) scale(.97); }
+.pick-card > .wmark { width: 54px; height: 54px; }
+.pick h2 { margin: 12px 0 6px; font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -.025em; }
+.pick p { margin: 0 auto; max-width: 420px; font-size: 15px; line-height: 1.5; color: var(--ink2); }
+.pick-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 24px 0 18px; }
+.pick-opts button {
+  display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 10px 18px; border-radius: 22px;
+  border: 1px solid var(--line2); background: #fff; cursor: pointer; font-weight: 700; font-size: 14.5px;
+  transition: transform .3s var(--spring), border-color .2s, box-shadow .3s;
+}
+.pick-opts button:hover { transform: translateY(-3px); border-color: var(--l4); box-shadow: 0 18px 40px -22px rgba(40, 30, 130, .5); }
+.pick-opts button:active { transform: scale(.97); }
+.pick-opts .bi { width: 44px; height: 44px; }
+.pick-opts small { font-size: 12px; font-weight: 600; color: var(--ink3); }
+.pick-card > small { display: block; font-size: 12px; line-height: 1.45; color: var(--ink3); max-width: 440px; margin: 0 auto; }
+.apps button { display: grid; place-items: center; padding: 0 11px; }
+.apps .bi { width: 20px; height: 20px; }
+.apps button[aria-pressed="false"] .bi { filter: grayscale(1); opacity: .55; }
+.apps button:hover .bi { filter: none; opacity: 1; }
+@media (max-width: 600px) {
+  .pick-card { padding: 26px 18px 20px; border-radius: 26px; }
+  .pick h2 { font-size: 23px; }
+  .pick-opts { grid-template-columns: 1fr; gap: 8px; margin: 18px 0 14px; }
+  .pick-opts button { flex-direction: row; padding: 14px 16px; justify-content: flex-start; }
+  .pick-opts .bi { width: 30px; height: 30px; }
+  .pick-opts small { margin-left: auto; }
+}
+
+/* Dock */
+.dock {
+  position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 25;
+  display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px;
+  background: rgba(255, 255, 255, .82); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: 0 0 0 1px rgba(19, 17, 46, .07), 0 20px 50px -20px rgba(40, 30, 130, .35);
+  white-space: nowrap;
+}
+.dock .sep { width: 1px; height: 24px; background: var(--line2); margin: 0 6px; }
+.play { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ink); display: grid; place-items: center; cursor: pointer; transition: transform .25s var(--spring); }
+.play:active { transform: scale(.92); }
+.play svg { width: 17px; height: 17px; fill: #fff; }
+.dock .round { width: 40px; height: 40px; background: transparent; }
+.dock .round:hover { background: var(--l2); }
+.seg { display: flex; gap: 2px; }
+.seg button {
+  position: relative; height: 40px; padding: 0 15px; border: 0; border-radius: 999px; background: transparent; cursor: pointer;
+  font-size: 13.5px; font-weight: 700; color: var(--ink2); overflow: hidden; transition: background .2s, color .2s;
+}
+.seg button:hover { color: var(--ink); background: var(--l1); }
+.seg button[aria-pressed="true"] { background: var(--l2); color: var(--ink); }
+.chap button::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 2px; border-radius: 2px; background: var(--l6); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; transition: transform .4s; }
+.chap button.done::after { transform: scaleX(1); background: var(--l4); }
+.speed { min-width: 50px; font-variant-numeric: tabular-nums; }
+.dock .home { display: none; text-decoration: none; }
+.disclaim { position: absolute; left: 34px; bottom: 26px; font-size: 11.5px; line-height: 1.45; color: var(--ink3); max-width: 250px; z-index: 2; margin: 0; }
+.round { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--l2); display: grid; place-items: center; cursor: pointer; transition: background .2s, transform .25s var(--spring); }
+.round:hover { background: var(--l3); }
+.round:active { transform: scale(.94); }
+.round svg { width: 18px; height: 18px; fill: var(--ink); }
+
+@media (max-width: 1360px) { .disclaim { display: none; } }
+@media (max-width: 1180px) {
+  .desk { grid-template-columns: minmax(0, 1fr) 290px; left: 20px; right: 20px; }
+}
+@media (max-width: 860px) {
+  .screen { height: auto; min-height: 100vh; overflow: visible; padding-bottom: 96px; }
+  .menubar, .waves, .disclaim { display: none; }
+  .dock .home { display: grid; }
+  #isl { position: fixed; top: 8px; }
+  .desk { position: relative; inset: auto; display: flex; flex-direction: column; padding: 60px 12px 0; gap: 14px; }
+  .call { height: min(720px, 84vh); }
+  .log { max-height: none; }
+  .log ol { flex: none; max-height: 380px; }
+  .dock { position: fixed; bottom: max(10px, env(safe-area-inset-bottom)); max-width: calc(100vw - 16px); overflow-x: auto; scrollbar-width: none; }
+  .chap button { padding: 0 11px; font-size: 12.5px; }
+  .calls, .calls + .sep { display: none; }
+  .apps button { padding: 0 8px; }
+}
+
+</style>
+</head>
+<body class="p-before">
+<div class="screen">
+  <svg class="waves" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-40 640 C 260 520, 420 760, 720 640 S 1180 520, 1480 610"/>
+    <path d="M-40 700 C 300 600, 460 820, 760 700 S 1200 600, 1480 680" opacity=".6"/>
+    <path d="M-40 250 C 340 150, 560 360, 900 260 S 1300 160, 1480 220" opacity=".5"/>
+  </svg>
+
+  <header class="menubar">
+    <a class="brand" href="index.html" id="brand">Whisper</a>
+    <span class="tag">Simulated call · sample data</span>
+    <div class="right"><a class="back" href="index.html">Back to site</a><span class="clock" id="clock">Tue 2:28 PM</span></div>
+  </header>
+
+  <div id="isl"></div>
+
+  <main class="desk">
+    <section class="call" id="call" data-app="meet" aria-label="Video call">
+      <div class="win" id="win"></div>
+      <div class="stage">
+        <div class="view lobby" id="lobby"></div>
+        <div class="view tiles" id="tiles">
+          <div class="tile" data-who="D"><div class="av"></div><span class="vname"></span><span class="spk"><i></i><i></i><i></i></span><div class="nm"><span class="n"></span><small></small></div></div>
+          <div class="tile" data-who="R"><div class="av"></div><span class="vname"></span><span class="spk"><i></i><i></i><i></i></span><div class="nm"><span class="n"></span><small></small></div></div>
+          <div class="tile self" data-who="Y"><div class="av">Y</div><span class="vname">You</span><span class="spk"><i></i><i></i><i></i></span><div class="nm"><span class="n">You</span></div></div>
+          <div class="caption" id="caption" aria-live="polite"><span class="cav"></span><b></b><span class="ct"></span></div>
+        </div>
+        <div class="view ended" id="ended">
+          <div class="end-top" id="endTop"></div>
+          <div class="wend"><div class="wend-h" id="wendH"><span>Whisper is wrapping up</span><time id="endTitle"></time></div><ol class="steps" id="endSteps"></ol></div>
+        </div>
+      </div>
+      <div class="ctrl" id="ctrl"></div>
+    </section>
+
+    <aside class="log" aria-label="What Whisper did">
+      <header>
+        <div class="lh-top"><h2>What Whisper did</h2><span class="lstat" id="lstat"><i></i><span>Before the call</span></span></div>
+        <div class="lcount" aria-live="off"><span><b id="nWhisper">0</b>whispers</span><span><b id="nLook">0</b>lookups</span><span><b id="nNote">0</b>notes</span></div>
+      </header>
+      <ol id="log"></ol>
+      <div class="askbox"><div class="ask-h" id="askH">Ask Whisper<span class="ask-pv"><span data-ph="eye-slash:duotone"></span>Only you see this</span></div><div class="ask" id="ask"></div><p class="ask-note" id="askNote">Questions open once the call starts.</p></div>
+    </aside>
+  </main>
+
+  <nav class="dock" aria-label="Demo controls">
+    <button class="play" id="play" aria-label="Pause"><span id="playIcon"></span></button>
+    <button class="round" id="restart" aria-label="Restart this call"><span data-ph="arrow-counter-clockwise:bold"></span></button>
+    <span class="sep"></span>
+    <div class="seg chap" id="chapters">
+      <button data-ch="before" aria-pressed="true">Before</button>
+      <button data-ch="during" aria-pressed="false">On the call</button>
+      <button data-ch="after" aria-pressed="false">After</button>
+    </div>
+    <span class="sep"></span>
+    <div class="seg calls" id="calls">
+      <button data-call="northwind" aria-pressed="true">Northwind</button>
+      <button data-call="halden" aria-pressed="false">Halden</button>
+    </div>
+    <span class="sep"></span>
+    <div class="seg apps" id="apps" aria-label="Call app">
+      <button data-app="meet" aria-pressed="true" aria-label="Google Meet" title="Google Meet"></button>
+      <button data-app="teams" aria-pressed="false" aria-label="Microsoft Teams" title="Microsoft Teams"></button>
+      <button data-app="zoom" aria-pressed="false" aria-label="Zoom" title="Zoom"></button>
+    </div>
+    <span class="sep"></span>
+    <div class="seg"><button class="speed" id="speed" aria-label="Playback speed">1×</button></div>
+    <a class="round home" href="index.html" aria-label="Back to site"><span data-ph="arrow-left:bold"></span></a>
+  </nav>
+  <p class="disclaim">A simulation. The companies, people and numbers are made up. Call windows are styled after each app; Whisper is not affiliated with Google, Microsoft or Zoom.</p>
+
+  <div class="pick" id="pick" role="dialog" aria-modal="true" aria-labelledby="pickH" hidden>
+    <div class="pick-card">
+      <span id="pickMark"></span>
+      <h2 id="pickH">Where do you take your calls?</h2>
+      <p>Whisper doesn't replace your call app. It sits on top of the one you already use. Pick one and watch a call in it.</p>
+      <div class="pick-opts">
+        <button data-app="meet"><span data-logo="googlemeet"></span>Google Meet</button>
+        <button data-app="teams"><span data-logo="microsoftteams"></span>Microsoft Teams</button>
+        <button data-app="zoom"><span data-logo="zoom"></span>Zoom</button>
+      </div>
+      <small>A simulation with made-up companies and people. You can switch apps any time from the bar at the bottom.</small>
+    </div>
+  </div>
+</div>
+<script type="module" src="demo.js"></script>
+</body>
+</html>
