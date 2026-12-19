@@ -33,7 +33,7 @@ export const NORTHWIND = {
     D: { name: 'Dana Moss', ini: 'DM', role: 'VP Operations' },
     R: { name: 'Ravi Kumar', ini: 'RK', role: 'IT lead' },
   },
-  ended: ['Pilot offered: 14 days, live before Jan 15', 'Setup call: Priya with Ravi’s team, Thu 10:00', 'Recap owed to Dana within the hour'],
+  ended: [{ k: 'Agreed', t: '14-day pilot, live before Jan 15' }, { k: 'Next step', t: 'Priya runs setup with Ravi’s team', m: 'Thu 10:00' }, { k: 'You owe', t: 'Recap to Dana', m: 'Within the hour' }],
   duration: '24 min',
   before: [
     { t: 'island', size: 'compact', pose: 'idle', verb: '', obj: 'Northwind call in 2 min' },
@@ -41,7 +41,7 @@ export const NORTHWIND = {
     { t: 'look', app: 'hubspot', pose: 'laptop', open: 'Opening the deal', tab: NW_DEAL, found: '€48,000 · closes Jan 15' },
     {
       t: 'look', app: 'linkedin', pose: 'search', open: 'Looking up Dana Moss', found: 'Dana joined 4 months ago',
-      tab: { title: 'Dana Moss', where: 'LinkedIn · Profile', rows: [{ banner: 'DM' }, { head2: ['Dana Moss', 'VP Operations at Northwind Logistics'] }, { text: 'Joined Northwind 4 months ago, after running a warehouse team.', hl: true }, { text: 'Posted last week: “Our Q1 goal is one system for every dock.”' }] },
+      tab: { title: 'Dana Moss', where: 'LinkedIn · Profile', rows: [{ banner: 'Dana Moss' }, { head2: ['Dana Moss', 'VP Operations at Northwind Logistics'] }, { text: 'Joined Northwind 4 months ago, after running a warehouse team.', hl: true }, { text: 'Posted last week: “Our Q1 goal is one system for every dock.”' }] },
     },
     { t: 'look', app: 'slack', pose: 'laptop', open: 'Opening Slack', tab: NW_SLACK(1), found: 'Their budget freezes on Jan 15' },
     { t: 'look', app: 'googledocs', pose: 'read', open: 'Opening the Pilot playbook', tab: NW_PLAYBOOK, found: '14-day pilot, live in two weeks' },
@@ -150,7 +150,7 @@ export const HALDEN = {
     D: { name: 'Marta Silva', ini: 'MS', role: 'Head of Procurement' },
     R: { name: 'Leo Brandt', ini: 'LB', role: 'Operations manager' },
   },
-  ended: ['Two-year term at 8% off, pending their CFO', 'Proposal to Marta today', 'Leo: strong champion for support'],
+  ended: [{ k: 'Agreed', t: 'Two-year term at 8% off', m: 'CFO to sign' }, { k: 'You owe', t: 'Proposal to Marta', m: 'Today' }, { k: 'Champion', t: 'Leo Brandt, happy with support' }],
   duration: '19 min',
   before: [
     { t: 'island', size: 'compact', pose: 'idle', verb: '', obj: 'Halden call in 2 min' },

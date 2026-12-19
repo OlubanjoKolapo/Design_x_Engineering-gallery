@@ -120,81 +120,91 @@
 @keyframes bar { 0%, 100% { height: 4px; } 50% { height: 15px; } }
 .isl-box:not([data-size="compact"]) .bars { display: none; }
 
-/* Mini app window inside the island */
+/* Mini app window inside the island: dark tiles sitting straight on the island,
+   with one lavender tile for the line Whisper came for. */
 .isl-tab {
-  position: absolute; left: 180px; top: 12px; right: 12px; bottom: 12px;
-  background: #fff; color: var(--ink); border-radius: 26px; overflow: hidden;
+  --ink: #fff; --ink2: rgba(255, 255, 255, .72); --ink3: rgba(255, 255, 255, .45); --line: rgba(255, 255, 255, .08);
+  position: absolute; left: 176px; top: 14px; right: 16px; bottom: 14px;
+  color: var(--ink); font-family: var(--font);
   transform-origin: 0 40%;
   opacity: 0; transform: translateX(-90px) scale(.3);
   transition: transform .6s var(--spring), opacity .3s;
-  font-family: var(--font);
 }
 .isl-tab.open { opacity: 1; transform: none; }
 .isl-tab.closing .mt-row { opacity: 1; transform: none; }
 .isl-tab.closing { opacity: 0; transform: translateX(-120px) scale(.2); transition: transform .4s var(--ease), opacity .16s; }
 
 /* ---------- Mini app pages ---------- */
-.mt-bar {
-  display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; position: relative; z-index: 2; background: #fff;
-  border-bottom: 1px solid var(--line); font-size: 12.5px; font-weight: 600;
-}
-.mt-bar .bi { font-size: 15px; color: var(--ink); }
+.mt-bar { display: flex; align-items: center; gap: 8px; height: 24px; padding: 0 2px; font-size: 12.5px; font-weight: 650; color: rgba(255, 255, 255, .92); }
+.mt-bar .bi { width: 15px; height: 15px; flex: none; }
 .mt-bar span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mt-bar small { white-space: nowrap; margin-left: auto; font-size: 11px; font-weight: 500; color: var(--ink3); }
 .mt-url { display: inline-flex; align-items: center; gap: 4px; }
-/* The page under the tab's header: a fixed viewport that fades at its edges, so rows slide out of view instead of being sliced. */
+/* The page under the header: a fixed viewport, so rows slide out of view instead of being sliced. */
 .mt-view {
-  position: absolute; left: 0; right: 0; top: 34px; bottom: 0; overflow: hidden;
-  -webkit-mask-image: linear-gradient(#000 calc(100% - 18px), transparent);
-          mask-image: linear-gradient(#000 calc(100% - 18px), transparent);
+  position: absolute; left: 0; right: 0; top: 30px; bottom: 0; overflow: hidden; border-radius: 16px;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 10px), transparent);
+          mask-image: linear-gradient(#000 calc(100% - 10px), transparent);
 }
 .mt-view.scrolled {
-  -webkit-mask-image: linear-gradient(transparent, #000 22px, #000 calc(100% - 18px), transparent);
-          mask-image: linear-gradient(transparent, #000 22px, #000 calc(100% - 18px), transparent);
+  -webkit-mask-image: linear-gradient(transparent, #000 16px, #000 calc(100% - 10px), transparent);
+          mask-image: linear-gradient(transparent, #000 16px, #000 calc(100% - 10px), transparent);
 }
-.mt-body { padding: 8px 14px; display: flex; flex-direction: column; gap: 5px; font-size: 11.5px; line-height: 1.36; transition: transform .7s var(--ease); }
-.mt-row { opacity: 0; transform: translateY(6px); position: relative; border-radius: 8px; padding: 3px 6px; margin: 0 -6px; }
+.mt-body { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; line-height: 1.38; transition: transform .7s var(--ease); }
+.mt-row {
+  position: relative; isolation: isolate; padding: 9px 12px; border-radius: 14px; background: #1a1922; color: var(--ink2);
+  opacity: 0; transform: translateY(6px); transition: color .5s;
+}
+.mt-row.k-h, .mt-row.k-h6 { background: transparent; padding: 2px 2px 0; }
 .isl-tab.open .mt-row { animation: mt-in .45s var(--ease) forwards; }
-.isl-tab.open .mt-row:nth-child(2) { animation-delay: .12s; }
-.isl-tab.open .mt-row:nth-child(3) { animation-delay: .24s; }
-.isl-tab.open .mt-row:nth-child(4) { animation-delay: .36s; }
-.isl-tab.open .mt-row:nth-child(5) { animation-delay: .48s; }
-.isl-tab.open .mt-row:nth-child(6) { animation-delay: .6s; }
+.isl-tab.open .mt-row:nth-child(2) { animation-delay: .1s; }
+.isl-tab.open .mt-row:nth-child(3) { animation-delay: .2s; }
+.isl-tab.open .mt-row:nth-child(4) { animation-delay: .3s; }
+.isl-tab.open .mt-row:nth-child(5) { animation-delay: .4s; }
+.isl-tab.open .mt-row:nth-child(6) { animation-delay: .5s; }
 @keyframes mt-in { to { opacity: 1; transform: none; } }
 .mt-row.hl::before {
-  content: ''; position: absolute; inset: 0; border-radius: 8px; z-index: -1;
-  background: var(--l3); transform: scaleX(0); transform-origin: 0 50%;
-  transition: transform .9s var(--ease);
+  content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
+  background: linear-gradient(90deg, #3c3569, #29243f); box-shadow: inset 0 0 0 1px rgba(190, 180, 255, .16);
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform .9s var(--ease);
 }
-.mt-body { isolation: isolate; }
+.isl-tab.found .mt-row.hl { color: #fff; }
 .isl-tab.found .mt-row.hl::before { transform: scaleX(1); }
-.mt-msg { display: grid; grid-template-columns: 22px 1fr; gap: 8px; }
-.mt-av { width: 22px; height: 22px; border-radius: 7px; background: var(--grad-deep); display: grid; place-items: center; font-size: 8.5px; font-weight: 700; color: var(--ink); }
-.mt-msg b { font-weight: 700; font-size: 11.5px; }
-.mt-msg time { color: var(--ink3); font-size: 10px; margin-left: 4px; }
-.mt-msg p { margin: 1px 0 0; color: var(--ink2); }
+.mt-msg { display: grid; grid-template-columns: 24px 1fr; gap: 10px; }
+.mt-av { width: 24px; height: 24px; border-radius: 50%; background: rgba(255, 255, 255, .1); display: grid; place-items: center; font-size: 9px; font-weight: 700; color: #fff; }
+.mt-msg b { font-weight: 650; font-size: 12.5px; color: #fff; }
+.mt-msg time { color: var(--ink3); font-size: 10.5px; margin-left: 5px; }
+.mt-msg p { margin: 2px 0 0; }
 .mt-head { display: flex; align-items: center; gap: 10px; }
-.mt-logo { width: 30px; height: 30px; border-radius: 9px; background: var(--grad-deep); display: grid; place-items: center; font-size: 11px; font-weight: 800; }
-.mt-head b { font-size: 13.5px; display: block; }
+.mt-logo { width: 32px; height: 32px; border-radius: 10px; background: rgba(255, 255, 255, .1); display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #fff; }
+.mt-head b { font-size: 13.5px; display: block; color: #fff; }
 .mt-head span { color: var(--ink3); font-size: 11px; }
-.mt-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; }
+.mt-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; }
 .mt-f { display: flex; flex-direction: column; }
-.mt-f span { font-size: 10px; color: var(--ink3); }
-.mt-f b { font-size: 12px; font-weight: 700; }
+.mt-f span { font-size: 10.5px; color: var(--ink3); }
+.mt-f b { font-size: 13px; font-weight: 650; color: #fff; }
 .mt-f s { color: var(--ink3); font-weight: 500; margin-right: 4px; }
-.mt-doc h5 { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: -.01em; }
-.mt-doc h6 { margin: 0; font-size: 11px; font-weight: 700; color: var(--l7); text-transform: uppercase; letter-spacing: .06em; }
-.mt-banner { height: 34px; margin: -10px -14px 0; background: var(--grad); }
-.mt-pfp { width: 44px; height: 44px; border-radius: 50%; border: 3px solid #fff; background: var(--grad-deep); margin-top: -26px; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.mt-doc h5 { margin: 0; font-size: 14.5px; font-weight: 750; letter-spacing: -.01em; color: #fff; }
+.mt-doc h6 { margin: 0; font-size: 10.5px; font-weight: 700; color: #b7adff; text-transform: uppercase; letter-spacing: .07em; }
+.mt-row.mt-ban { padding: 0 0 8px; overflow: hidden; }
+.mt-banner { height: 28px; background: linear-gradient(90deg, #2f2a52, #574c9e); }
+.mt-pfp { width: 40px; height: 40px; margin: -20px 0 0 12px; border-radius: 50%; border: 3px solid #1a1922; background: #3a345c; display: grid; place-items: center; font-weight: 800; font-size: 12px; color: #fff; }
 .mt-stat { display: flex; align-items: baseline; justify-content: space-between; }
-.mt-stat b { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.mt-spark { display: flex; align-items: flex-end; gap: 3px; height: 34px; }
-.mt-spark i { flex: 1; background: var(--l4); border-radius: 3px 3px 1px 1px; }
-.mt-spark i:last-child { background: var(--l6); }
-.mt-mail .mt-f { flex-direction: row; gap: 8px; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 5px; }
-.mt-type { white-space: pre-wrap; color: var(--ink2); min-height: 60px; }
-.mt-type::after { content: ''; display: inline-block; width: 1.5px; height: 12px; background: var(--l6); vertical-align: -2px; margin-left: 1px; animation: caret 1s steps(1) infinite; }
+.mt-stat b { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; color: #fff; }
+.mt-spark { display: flex; align-items: flex-end; gap: 3px; height: 30px; margin-top: 4px; }
+.mt-spark i { flex: 1; background: rgba(255, 255, 255, .12); border-radius: 3px 3px 1px 1px; }
+.mt-spark i:last-child { background: #a398ff; }
+.mt-mail .mt-f { flex-direction: row; gap: 8px; align-items: baseline; }
+.mt-type { white-space: pre-wrap; color: var(--ink2); min-height: 56px; }
+.mt-type::after { content: ''; display: inline-block; width: 1.5px; height: 12px; background: #a398ff; vertical-align: -2px; margin-left: 1px; animation: caret 1s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
+/* A whisper shown inside the island: the suggestion as the lit tile, its sources as small tiles under it. */
+.mt-bar .wmark { width: 15px; height: 15px; }
+.mt-row.k-w b { display: block; font-size: 15px; font-weight: 750; letter-spacing: -.01em; color: #fff; }
+.mt-row.k-w p { margin: 3px 0 0; font-size: 12.5px; line-height: 1.4; color: rgba(255, 255, 255, .78); }
+.mt-row.k-src { display: flex; gap: 6px; padding: 0; background: transparent; overflow: hidden; }
+.mt-row.k-src span { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 10px; background: #1a1922; font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, .86); white-space: nowrap; }
+.mt-row.k-src .bi { width: 14px; height: 14px; }
 
 /* ---------- Whisper card ---------- */
 .wcard {
@@ -257,7 +267,7 @@
   .isl-box[data-size="expanded"] .isl-agent { transform: translate(6px, 10px) scale(.76); }
   .isl-box[data-size="expanded"] .isl-text { width: 112px; left: 14px; top: 110px; }
   .isl-box[data-size="expanded"] .isl-obj { font-size: 12.5px; }
-  .isl-tab { left: 128px; top: 10px; right: 10px; bottom: 10px; }
+  .isl-tab { left: 128px; top: 12px; right: 12px; bottom: 12px; }
   .wcard { width: min(400px, calc(100vw - 24px)); }
 }
 

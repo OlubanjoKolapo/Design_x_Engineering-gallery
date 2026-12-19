@@ -31,6 +31,7 @@
 .tile { position: relative; overflow: hidden; display: grid; place-items: center; background: var(--tile); min-height: 0; transition: box-shadow .25s; }
 .av { position: relative; width: 108px; height: 108px; border-radius: 50%; display: grid; place-items: center; font-size: 42px; transition: box-shadow .3s; }
 .vname { display: none; }
+.av.has-face, .cav.has-face { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
 .nm { position: absolute; left: 14px; bottom: 12px; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; }
 .nm small { display: none; }
 .spk { position: absolute; right: 12px; top: 12px; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; gap: 2.5px; opacity: 0; transform: scale(.6); transition: opacity .2s, transform .3s var(--spring); }
@@ -64,15 +65,30 @@
 .end-top h2 { margin: 0; }
 .end-btns { display: flex; gap: 10px; justify-content: center; margin-top: 18px; }
 .eb { cursor: pointer; }
-.wend { margin-top: 30px; width: min(460px, 100%); text-align: left; }
-.wend-h { display: flex; align-items: center; gap: 8px; font: 800 13px/1 var(--font); color: var(--l4); margin-bottom: 10px; padding-left: 4px; }
-.wend-h .wmark { width: 20px; height: 20px; }
-.wend-h time { margin-left: auto; font-weight: 600; opacity: .8; }
-.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-family: var(--font); }
-.steps li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: center; padding: 11px 14px; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line); font-size: 14px; font-weight: 600; opacity: 0; transform: translateY(10px); transition: opacity .5s, transform .6s var(--spring); }
+/* Recap card: one surface, one labelled line per outcome, no checkboxes. Light by default, dark in Teams and Zoom. */
+.wend {
+  --wb: #f3f2fa; --wi: #fff; --wf: var(--ink); --wf2: var(--ink2); --wk: var(--l7); --wl: var(--line); --wc: var(--l1); --wh: var(--ink3);
+  margin-top: 30px; width: min(500px, 100%); padding: 5px; border-radius: 22px; background: var(--wb); text-align: left;
+  box-shadow: 0 0 0 1px var(--wl), 0 24px 50px -30px rgba(20, 14, 70, .45);
+}
+.wend-h { display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px; font: 700 13px/1 var(--font); color: var(--wf); }
+.wend-h .wmark { width: 18px; height: 18px; }
+.wend-h time { margin-left: auto; font-weight: 600; color: var(--wh); font-variant-numeric: tabular-nums; }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-radius: 17px; background: var(--wi); box-shadow: 0 0 0 1px var(--wl); overflow: hidden; font-family: var(--font); }
+.steps li {
+  display: grid; grid-template-columns: 84px 1fr auto; gap: 12px; align-items: baseline; padding: 14px 16px; color: var(--wf);
+  opacity: 0; transform: translateY(4px); transition: opacity .45s, transform .45s var(--ease);
+}
+.steps li + li { border-top: 1px solid var(--wl); }
 .steps li.on { opacity: 1; transform: none; }
-.steps li i { width: 26px; height: 26px; border-radius: 50%; background: var(--l2); display: grid; place-items: center; }
-.steps li i::after { content: ''; width: 13px; height: 13px; background: var(--l7); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.rk { font-size: 13px; font-weight: 600; color: var(--wh); }
+.rt { font-size: 14.5px; font-weight: 600; line-height: 1.35; letter-spacing: -.005em; }
+.rm { align-self: center; padding: 4px 9px; border-radius: 999px; background: var(--wc); color: var(--wf2); font-size: 11.5px; font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.call[data-app="teams"] .wend, .call[data-app="zoom"] .wend {
+  --wb: rgba(255, 255, 255, .045); --wi: rgba(255, 255, 255, .05); --wf: #fff; --wf2: rgba(255, 255, 255, .8);
+  --wk: #b7adff; --wl: rgba(255, 255, 255, .08); --wc: rgba(255, 255, 255, .09); --wh: rgba(255, 255, 255, .5);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .08);
+}
 
 /* ================= Google Meet ================= */
 .call[data-app="meet"] { --bg: #202124; --tile: #3c4043; font-family: 'Google Sans', 'Google Sans Text', Roboto, Arial, sans-serif; }
@@ -125,8 +141,6 @@
 .call[data-app="meet"] .eb { height: 40px; padding: 0 22px; border-radius: 20px; font-size: 14px; font-weight: 500; }
 .call[data-app="meet"] .eb.ghost { border: 1px solid #747775; background: #fff; color: #0b57d0; }
 .call[data-app="meet"] .eb.solid { border: 0; background: #0b57d0; color: #fff; }
-.call[data-app="meet"] .wend-h { color: var(--l7); }
-.call[data-app="meet"] .steps li { background: var(--l1); box-shadow: none; }
 
 /* ================= Microsoft Teams ================= */
 .call[data-app="teams"] { --bg: #141414; --tile: #292929; font-family: 'Segoe UI', 'Segoe UI Variable', system-ui, sans-serif; }
@@ -191,6 +205,9 @@
 .p-during .call[data-app="zoom"] .tiles { padding-bottom: 96px; }
 .call[data-app="zoom"] .tile { border-radius: 6px; }
 .call[data-app="zoom"] .av { display: none; }
+/* Zoom shows the profile photo when the camera is off, and drops the big name */
+.call[data-app="zoom"] .av.has-face { display: block; width: 120px; height: 120px; }
+.call[data-app="zoom"] .tile.has-face .vname { display: none; }
 .call[data-app="zoom"] .vname { display: block; font-size: 30px; font-weight: 400; color: #fff; letter-spacing: .01em; }
 .call[data-app="zoom"] .self .vname { font-size: 17px; }
 .call[data-app="zoom"] .speaking { box-shadow: inset 0 0 0 3px #23d959; }
@@ -265,6 +282,7 @@
   .call[data-app="zoom"] .rl { width: 54px; }
   .call[data-app="zoom"] .ctrl { padding: 0 6px; }
   .call[data-app="zoom"] .vname { font-size: 22px; }
+  .call[data-app="zoom"] .av.has-face { width: 76px; height: 76px; }
   .call[data-app="zoom"] .self .vname { font-size: 13px; }
   .call[data-app="zoom"] .z-chk { display: none; }
   .wend { margin-top: 20px; }

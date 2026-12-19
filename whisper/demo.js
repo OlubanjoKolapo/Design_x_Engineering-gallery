@@ -3,7 +3,9 @@ import { mark } from './agent.js';
 import { icon } from './icons.js';
 import { CALLS } from './scripts.js';
 import { ph } from './glyphs.js';
-import { ROOMS } from './rooms.js';
+import { ROOMS, recapHTML } from './rooms.js';
+import { setFace, preloadFaces } from './faces.js';
+preloadFaces();
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -99,7 +101,7 @@ async function say(s, c) {
   if (island.sizeName === 'compact') island.agent.lookAt(...LOOK[s.who]);
   cap.querySelector('b').textContent = who.name;
   const av = $(`.tile[data-who="${s.who}"] .av`), cav = cap.querySelector('.cav'), cs = getComputedStyle(av);
-  cav.textContent = s.who === 'Y' ? 'Y' : call.people[s.who].ini; cav.style.background = cs.backgroundColor; cav.style.color = cs.color;
+  if (!setFace(cav, who.name, s.who === 'Y' ? 'Y' : who.ini)) { cav.style.background = cs.backgroundColor; cav.style.color = cs.color; }
   const span = cap.querySelector('.ct');
   span.textContent = '';
   cap.classList.add('on');
@@ -192,13 +194,14 @@ function renderCall() {
   $('#endTitle').textContent = call.duration;
   for (const k of ['D', 'R']) {
     const t = $(`.tile[data-who="${k}"]`), p = call.people[k];
-    t.querySelector('.av').textContent = p.ini;
+    setFace(t.querySelector('.av'), p.name, p.ini);
+    t.classList.toggle('has-face', t.querySelector('.av').classList.contains('has-face'));
     t.querySelector('.vname').textContent = p.name;
     t.querySelector('.n').textContent = p.name;
     t.querySelector('small').textContent = p.role;
   }
   renderRoom();
-  $('#endSteps').innerHTML = call.ended.map((s) => `<li><i></i>${s}</li>`).join('');
+  $('#endSteps').innerHTML = recapHTML(call.ended);
   const ask = $('#ask');
   ask.querySelectorAll('.chip').forEach((c) => c.remove());
   call.ask.forEach((a, n) => {

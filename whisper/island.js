@@ -3,6 +3,7 @@
 import { Agent, POSES, mark } from './agent.js';
 import { ICONS, icon } from './icons.js';
 import { ph } from './glyphs.js';
+import { faceStyle } from './faces.js';
 
 POSES.reach = { b: [0, 4, 3], look: [.3, 1], L: [-25, 26, 14, 'open'], R: [18, 92, 0, 'grip'], sq: [1.04, .95] };
 
@@ -11,10 +12,10 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 // ---------- Mini app windows ----------
 const ROW = {
   head: ([ini, name, sub]) => `<div class="mt-head"><span class="mt-logo">${esc(ini)}</span><div><b>${esc(name)}</b><span>${esc(sub)}</span></div></div>`,
-  banner: (ini) => `<div class="mt-banner"></div><div class="mt-pfp">${esc(ini)}</div>`,
+  banner: (name) => `<div class="mt-banner"></div><div class="mt-pfp"${faceStyle(name)}>${faceStyle(name) ? '' : esc(name.split(' ').map((w) => w[0]).join(''))}</div>`,
   head2: ([name, sub]) => `<div class="mt-head"><div><b>${esc(name)}</b><span>${esc(sub)}</span></div></div>`,
   fields: (f) => `<div class="mt-fields">${f.map(([k, v]) => `<div class="mt-f"><span>${esc(k)}</span><b>${v}</b></div>`).join('')}</div>`,
-  msg: ([ini, who, time, text]) => `<div class="mt-msg"><span class="mt-av">${esc(ini)}</span><div><b>${esc(who)}</b><time>${esc(time)}</time><p>${esc(text)}</p></div></div>`,
+  msg: ([ini, who, time, text]) => `<div class="mt-msg"><span class="mt-av"${faceStyle(who)}>${faceStyle(who) ? '' : esc(ini)}</span><div><b>${esc(who)}</b><time>${esc(time)}</time><p>${esc(text)}</p></div></div>`,
   text: (t) => `<div>${esc(t)}</div>`,
   h: (t) => `<div class="mt-doc"><h5>${esc(t)}</h5></div>`,
   h6: (t) => `<div class="mt-doc"><h6>${esc(t)}</h6></div>`,
@@ -30,7 +31,7 @@ const APP_HOST = { slack: 'Slack', hubspot: 'HubSpot', salesforce: 'Salesforce',
 export function tabHTML(app, tab) {
   const rows = tab.rows.map((r) => {
     const k = Object.keys(r).find((x) => x !== 'hl');
-    return `<div class="mt-row${r.hl ? ' hl' : ''}${k === 'banner' ? ' mt-ban' : ''}">${ROW[k](r[k])}</div>`;
+    return `<div class="mt-row k-${k}${r.hl ? ' hl' : ''}${k === 'banner' ? ' mt-ban' : ''}">${ROW[k](r[k])}</div>`;
   }).join('');
   return `<div class="mt-bar">${icon(app)}<span>${esc(tab.title)}</span><small>${esc(tab.where || APP_HOST[app] || '')}</small></div><div class="mt-view"><div class="mt-body${tab.rows.some((r) => r.mailTo) ? ' mt-mail' : ''}">${rows}</div></div>`;
 }
@@ -101,12 +102,12 @@ export class Island {
     if (!hl || !view || !body) return;
     const rows = [...body.querySelectorAll('.mt-row')];
     const top = (r) => r.offsetTop - body.offsetTop;
-    const over = top(hl) + hl.offsetHeight + 14 - view.clientHeight;
+    const over = top(hl) + hl.offsetHeight + 10 - view.clientHeight;
     if (over <= 0) return;
     // Snap to the next whole row if that leaves only a small gap below; otherwise keep the
     // highlighted line at the bottom and let the soft top fade carry the partial row.
-    const first = rows.find((r) => top(r) - 6 >= over) || hl;
-    const snap = top(first) - 6;
+    const first = rows.find((r) => top(r) >= over) || hl;
+    const snap = top(first);
     body.style.transform = `translateY(${-(snap - over <= 30 ? snap : over)}px)`;
     view.classList.add('scrolled');
   }

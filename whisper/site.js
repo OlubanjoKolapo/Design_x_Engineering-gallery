@@ -2,8 +2,10 @@ import { Agent, mark } from './agent.js';
 import { Island, Director, CANCEL } from './island.js';
 import { ICONS, icon } from './icons.js';
 import { NORTHWIND } from './scripts.js';
-import { ROOMS } from './rooms.js';
+import { ROOMS, recapHTML } from './rooms.js';
 import { ph } from './glyphs.js';
+import { setFace, preloadFaces } from './faces.js';
+preloadFaces(['Dana Moss', 'Ravi Kumar', 'Priya Nair', 'Tom Berg']);
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -16,7 +18,6 @@ const looks = (list) => list.filter((s) => s.t === 'look');
 
 document.querySelectorAll('[data-ph]').forEach((e) => { const [n, w] = e.dataset.ph.split(':'); e.outerHTML = ph(n, '', w); });
 for (const id of ['logo', 'flogo']) $('#' + id).insertAdjacentHTML('afterbegin', mark(26));
-$('#kpill').insertAdjacentHTML('afterbegin', mark(16));
 $$('[data-icon]').forEach((e) => { e.outerHTML = icon(e.dataset.icon); });
 
 // Reveal on scroll
@@ -33,13 +34,16 @@ function loop(D, el, steps, { first = 700 } = {}) {
 }
 const staticCard = (isl) => { isl.cardEl.querySelector('.wc-x')?.remove(); isl.onSource = () => isl.cardEl.classList.toggle('why'); };
 
-// ---------- Hero: halftone ripples, like sound, spreading from the island ----------
-const hero = $('.hero'), cv = $('#ripple'), ctx = cv.getContext('2d');
-let rw = 0, rh = 0, dpr = 1, heroOn = true;
+// ---------- Hero: the island hangs in the page's notch, and its sound spreads as halftone ripples ----------
+const hero = $('.hero'), cv = $('#ripple'), ctx = cv.getContext('2d'), bar = $('#bar'), notch = $('#hsIsl'), hstage = $('#hstage');
+const small = matchMedia('(max-width: 860px)').matches;
+let rw = 0, rh = 0, dpr = 1, heroOn = true, boost = 0, textBox = null;
 function sizeRipple() {
   dpr = Math.min(2, devicePixelRatio || 1);
   rw = hero.clientWidth; rh = hero.clientHeight;
   cv.width = rw * dpr; cv.height = rh * dpr;
+  const h = $('.hero .wrap').getBoundingClientRect(), o = hero.getBoundingClientRect();
+  textBox = { x0: h.left - o.left + 40, x1: h.right - o.left - 40, y0: h.top - o.top, y1: h.bottom - o.top };
 }
 sizeRipple(); addEventListener('resize', sizeRipple);
 new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; }).observe(hero);
@@ -48,55 +52,89 @@ function ripple(now) {
   requestAnimationFrame(ripple);
   if (!heroOn || now - lastR < 33 || (reduce && lastR > 0)) return;
   lastR = now;
-  const so = $('#hstage').offsetTop;
-  const ox = rw / 2, oy = so;                  // the island sits at the top of the stage
-  const t = reduce ? 0 : now / 1000;
+  boost *= .965;
+  const ox = rw / 2, oy = small ? 84 : 20;          // the island
+  const t = reduce ? 0 : now / 1000, stop = hstage.offsetTop + 60;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, rw, rh);
   ctx.fillStyle = '#8a81f4';
-  const G = 13, maxD = Math.max(rw * .62, 640);
-  for (let y = Math.max(G / 2, so - 340); y < so + 40; y += G) {
+  const G = 13, maxD = Math.max(rw * .7, 760);
+  for (let y = G / 2; y < stop; y += G) {
     for (let x = G / 2; x < rw; x += G) {
-      const dx = x - ox, dy = (y - oy) * 1.25, d = Math.sqrt(dx * dx + dy * dy);
-      if (d > maxD || d < 60) continue;
-      const wave = .5 + .5 * Math.sin(d / 34 - t * 1.7);
-      const band = Math.min(1, Math.max(0, (y - (so - 330)) / 230));   // keep the headline clear
-      const fade = Math.pow(1 - d / maxD, 1.6) * Math.min(1, (d - 60) / 140) * band;
-      const r = wave * wave * wave * fade * 2.6;
+      const dx = x - ox, dy = (y - oy) * 1.15, d = Math.sqrt(dx * dx + dy * dy);
+      if (d > maxD || d < 110) continue;
+      const wave = .5 + .5 * Math.sin(d / 36 - t * 1.6);
+      // quieter behind the headline, so the words stay crisp
+      const inText = textBox && x > textBox.x0 && x < textBox.x1 && y > textBox.y0 && y < textBox.y1 ? .22 : 1;
+      const fade = Math.pow(1 - d / maxD, 1.5) * Math.min(1, (d - 110) / 140) * inText * Math.min(1, (stop - y) / 120);
+      const r = wave * wave * wave * fade * (3 + boost * 1.6);
       if (r < .35) continue;
-      ctx.globalAlpha = .18 + .5 * fade;
+      ctx.globalAlpha = Math.min(.9, .22 + (.58 + boost * .3) * fade);
       ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
     }
   }
 }
 requestAnimationFrame(ripple);
 
-// ---------- Hero stage: a Meet call with Whisper on top, on a loop ----------
+// Menu bar: frosted once you scroll; the links come in once the island has slid away under it.
+function onScroll() {
+  const y = scrollY;
+  bar.classList.toggle('scrolled', y > 8);
+  bar.classList.toggle('past', y > 150);
+  if (!reduce && !small) {
+    const k = Math.min(1, y / 560);
+    hstage.style.transform = `perspective(1800px) rotateX(${(1 - k) * 14}deg) scale(${.95 + .05 * k})`;
+  }
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+// ---------- Hero call: Dana talks, the island listens, reads, then whispers inside itself ----------
 $('#hsWin').innerHTML = ROOMS.meet.chrome(NW);
 $('#hsCtrl').innerHTML = ROOMS.meet.ctrl(NW);
 $$('#hsCtrl .js-clock').forEach((e) => { e.textContent = '2:46 PM'; });
 $$('#hsCall button').forEach((b) => { b.tabIndex = -1; });
-const hIsl = new Island($('#hsIsl'));
+const hIsl = new Island(notch);
 const hCall = $('#hsCall'), hCap = $('#hsCap');
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const HD = new Director(hIsl, {
-  now: () => '18:33', restPose: () => 'listen', restLabel: () => 'Listening', restBars: () => true,
+  now: () => '0:22', restPose: () => 'listen', restLabel: () => 'Listening', restBars: () => true,
   async step(s, c) {
     if (s.t === 'say') {
       const tile = $(`.tile[data-who="${s.who}"]`, hCall), p = NW.people[s.who];
       tile.classList.add('speaking');
-      hIsl.agent.lookAt(s.who === 'D' ? -.8 : .8, .6);
+      hIsl.agent.lookAt(s.who === 'D' ? -.6 : .6, 1);
       const cav = $('.cav', hCap);
-      cav.textContent = p.ini; cav.style.background = getComputedStyle($('.av', tile)).backgroundColor; cav.style.color = '#fff';
+      if (!setFace(cav, p.name, p.ini)) { cav.style.background = getComputedStyle($('.av', tile)).backgroundColor; cav.style.color = '#fff'; }
       $('b', hCap).textContent = p.name;
       const span = $('.ct', hCap); span.textContent = '';
       hCap.classList.add('on');
       const w = s.text.split(' ');
-      for (let k = 1; k <= w.length; k++) { span.textContent = w.slice(0, k).join(' '); await HD.sleep(190, c); }
+      for (let k = 1; k <= w.length; k++) { span.textContent = w.slice(0, k).join(' '); boost = Math.max(boost, .35); await HD.sleep(190, c); }
       await HD.sleep(500, c);
       tile.classList.remove('speaking');
       hIsl.agent.lookAt(null);
     }
     if (s.t === 'capoff') hCap.classList.remove('on');
+    if (s.t === 'wtab') {
+      // The whisper opens inside the island, in the same dark tiles as the tools it read.
+      const sp = s.spec;
+      hIsl.app(null); hIsl.bars(false); boost = 1;
+      if (small) { hIsl.size('activity'); hIsl.agent.pose('point'); hIsl.say('Whisper for you', sp.title); return HD.sleep(s.ms, c); }
+      hIsl.size('expanded'); hIsl.agent.pose('point');
+      hIsl.say('Dana said', '“budget freeze in January”');
+      const tab = hIsl.tabEl;
+      tab.classList.remove('closing', 'found', 'open');
+      tab.innerHTML = `<div class="mt-bar">${mark(15)}<span>Whisper for you</span><small>just now</small></div>
+        <div class="mt-view"><div class="mt-body">
+          <div class="mt-row k-w hl"><b>${esc(sp.title)}</b><p>${esc(sp.body)}</p></div>
+          <div class="mt-row k-src">${sp.sources.map((x) => `<span>${icon(x.app)}${esc(x.label)}</span>`).join('')}</div>
+        </div></div>`;
+      void tab.offsetWidth; tab.classList.add('open');
+      await HD.sleep(450, c); tab.classList.add('found');
+      await HD.sleep(s.ms, c);
+      hIsl.closeTab();
+      return HD.sleep(300, c);
+    }
   },
 });
 const dur = NW.during, bef = NW.before, aft = NW.after;
@@ -105,14 +143,13 @@ const HERO = [
   { t: 'wait', ms: 900 },
   step(dur, (s) => s.t === 'say' && s.who === 'D'),
   step(dur, (s) => s.t === 'note' && s.verb === 'Heard'),
-  ...looks(dur).slice(0, 2),
-  { t: 'card', ms: 5600, spec: cardOf(dur, 'whisper') },
+  ...(small ? [] : looks(dur).slice(0, 2)),
+  { t: 'wtab', ms: 5200, spec: cardOf(dur, 'whisper') },
   { t: 'capoff' },
   { t: 'uncard' },
-  { t: 'wait', ms: 1400 },
+  { t: 'wait', ms: 1600 },
 ];
-hIsl.onSource = () => hIsl.cardEl.classList.add('why');
-loop(HD, $('#hstage'), HERO, { first: 900 });
+loop(HD, hero, HERO, { first: 1100 });
 
 // ---------- Bento ----------
 // A: opens your tools, one after another.
@@ -174,7 +211,7 @@ if (fine) for (const [isl, id] of [[aIsl, 'bxA'], [bIsl, 'bxB'], [cIsl, 'bxC'], 
 
 // ---------- Before / during / after: tabs beside a live preview ----------
 const fScr = $('#flScr'), fIsl = new Island($('#flIsl')), fCap = $('#fcap');
-$('#flSteps').innerHTML = NW.ended.map((s) => `<li><i></i>${s}</li>`).join('');
+$('#flSteps').innerHTML = recapHTML(NW.ended);
 let fCh = 'before';
 const FD = new Director(fIsl, {
   now: () => fCh === 'during' ? '0:44' : '',

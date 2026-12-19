@@ -35,62 +35,58 @@ a { color: inherit; }
 .btn.soft { background: rgba(255, 255, 255, .7); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .btn.soft:hover { background: #fff; box-shadow: inset 0 0 0 1px var(--l4); }
 
-/* Nav */
-.nav {
-  position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 50;
-  display: flex; align-items: center; gap: 4px; padding: 7px 7px 7px 16px; border-radius: 999px;
-  background: rgba(255, 255, 255, .7); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
-  box-shadow: 0 0 0 1px rgba(19, 17, 46, .07), 0 16px 40px -22px rgba(40, 30, 130, .4);
-  white-space: nowrap;
+/* Menu bar: the page is the screen, and the island hangs in its notch.
+   While the hero is in view the centre belongs to the island; past it, the links take its place. */
+.mbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: 64px; padding: 0 20px 0 26px;
+  display: flex; align-items: center; white-space: nowrap; transition: background .35s, box-shadow .35s;
 }
-.logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; letter-spacing: -.02em; text-decoration: none; margin-right: 14px; }
-.nav .links a { display: inline-block; padding: 10px 14px; border-radius: 999px; font-size: 14.5px; font-weight: 600; color: var(--ink2); text-decoration: none; transition: background .2s, color .2s; }
-.nav .links a:hover { background: var(--l1); color: var(--ink); }
-.nav .btn { height: 42px; padding: 0 18px; font-size: 14.5px; margin-left: 8px; }
+.mbar.scrolled { background: rgba(255, 255, 255, .76); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); box-shadow: 0 1px 0 rgba(19, 17, 46, .07); }
+.logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; letter-spacing: -.02em; text-decoration: none; }
+.mbar .links { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -30%); display: flex; gap: 2px; opacity: 0; pointer-events: none; transition: opacity .4s, transform .5s var(--ease); }
+.mbar.past .links { opacity: 1; transform: translate(-50%, -50%); pointer-events: auto; }
+.mbar .links a { display: inline-block; padding: 9px 13px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--ink2); text-decoration: none; transition: background .2s, color .2s; }
+.mbar .links a:hover { background: var(--l1); color: var(--ink); }
+.mbar .btn { margin-left: auto; height: 40px; padding: 0 18px; font-size: 14px; }
+/* The island scrolls with the page and slides up under the frosted bar, as if into the notch. */
+.notch.isl-wrap { position: absolute; z-index: 40; }
+.notch .wcard { display: none; }   /* the hero whispers inside the island */
 
 /* ---------- Hero ---------- */
-.hero { position: relative; padding: 150px 0 0; text-align: center; overflow: hidden; }
-.hero .gridbg { position: absolute; inset: 0; -webkit-mask: radial-gradient(70% 60% at 50% 38%, #000 20%, transparent 78%); mask: radial-gradient(70% 60% at 50% 38%, #000 20%, transparent 78%); pointer-events: none; }
+.hero { position: relative; padding: 232px 0 0; text-align: center; overflow: hidden; }
+.hero .gridbg { position: absolute; inset: 0; -webkit-mask: radial-gradient(64% 56% at 50% 30%, #000 10%, transparent 78%); mask: radial-gradient(64% 56% at 50% 30%, #000 10%, transparent 78%); pointer-events: none; }
 #ripple { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
-.glow { position: absolute; left: 50%; top: 600px; width: 1100px; height: 700px; transform: translateX(-50%); pointer-events: none; background: radial-gradient(closest-side, rgba(190, 182, 255, .55), rgba(220, 214, 255, .25) 55%, transparent); }
-.kicker {
-  position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px;
-  background: rgba(255, 255, 255, .8); box-shadow: inset 0 0 0 1px var(--l3), 0 8px 20px -14px rgba(40, 30, 130, .5); font-size: 14px; font-weight: 600; color: var(--ink2);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-}
-.kicker .pill { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px 0 6px; border-radius: 999px; background: var(--black); color: #fff; font-size: 12px; font-weight: 700; }
-.kicker .pill .wmark { width: 16px; height: 16px; }
+.halo { position: absolute; left: 50%; top: -300px; width: 1300px; height: 700px; transform: translateX(-50%); pointer-events: none; background: radial-gradient(closest-side, rgba(150, 138, 255, .55), rgba(196, 188, 255, .3) 50%, transparent); }
+.glow { position: absolute; left: 50%; top: 760px; width: 1200px; height: 700px; transform: translateX(-50%); pointer-events: none; background: radial-gradient(closest-side, rgba(190, 182, 255, .5), rgba(220, 214, 255, .22) 55%, transparent); }
 h1 {
-  position: relative; margin: 26px auto 0; max-width: 1100px;
-  font-size: clamp(50px, 7.4vw, 110px); line-height: .95; font-weight: 800; letter-spacing: -.055em;
+  position: relative; margin: 0 auto; max-width: 1180px;
+  font-size: clamp(52px, 7.8vw, 118px); line-height: .94; font-weight: 800; letter-spacing: -.058em;
 }
-.lede { position: relative; max-width: 590px; margin: 26px auto 0; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: var(--ink2); }
-.ctas { position: relative; display: flex; justify-content: center; gap: 12px; margin-top: 44px; flex-wrap: wrap; }
-.ctas-note { position: relative; margin: 16px 0 0; font-size: 13px; color: var(--ink3); display: flex; justify-content: center; align-items: center; gap: 8px; }
+h1 .lav { background: linear-gradient(100deg, #8d83ff 0%, #6a5cf0 45%, #9f8cff 70%, #6a5cf0 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 7s ease-in-out infinite; }
+@keyframes sheen { 0%, 100% { background-position: 0 0; } 50% { background-position: 100% 0; } }
+.lede { position: relative; max-width: 600px; margin: 28px auto 0; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: var(--ink2); }
+.ctas { position: relative; display: flex; justify-content: center; gap: 12px; margin-top: 40px; flex-wrap: wrap; }
+.ctas-note { position: relative; margin: 18px 0 0; font-size: 13px; color: var(--ink3); display: flex; justify-content: center; align-items: center; gap: 8px; }
 .ctas-note .bi { width: 16px; height: 16px; }
 
-/* Hero stage: a desktop with the island hanging from the menu bar, over a real-looking call */
+/* The call the island is listening to: a product shot that tilts up as you scroll */
 .hstage {
-  position: relative; width: min(1180px, calc(100% - 48px)); height: 660px; margin: 74px auto 0;
-  border-radius: 28px 28px 0 0; overflow: hidden; isolation: isolate; text-align: left;
-  background: linear-gradient(180deg, #efedff, #dcd6ff 70%, #cfc8ff);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .9), 0 0 0 10px rgba(255, 255, 255, .5), 0 60px 120px -50px rgba(40, 30, 130, .55);
+  position: relative; width: min(1180px, calc(100% - 48px)); height: 640px; margin: 80px auto 0; padding: 22px 22px 0;
+  border-radius: 30px 30px 0 0; isolation: isolate; text-align: left; transform-origin: 50% 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .7), rgba(236, 233, 255, .5));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .95), 0 0 0 1px rgba(19, 17, 46, .05), 0 60px 120px -50px rgba(40, 30, 130, .5);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
-.hstage .dots { position: absolute; inset: 0; -webkit-mask: radial-gradient(60% 70% at 50% 0%, #000, transparent 75%); mask: radial-gradient(60% 70% at 50% 0%, #000, transparent 75%); opacity: .7; }
-.hs-bar { position: absolute; inset: 0 0 auto; height: 34px; z-index: 2; display: flex; align-items: center; gap: 18px; padding: 0 16px; font-size: 13px; font-weight: 600; color: var(--ink2); background: rgba(255, 255, 255, .55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-.hs-bar b { color: var(--ink); font-weight: 800; }
-.hs-bar .clk { margin-left: auto; font-variant-numeric: tabular-nums; }
-.hs-isl { top: 0; }
-.hs-call { position: absolute; left: 52px; right: 52px; top: 76px; bottom: 0; border-radius: 14px 14px 0 0; }
+.hs-call { position: relative; height: 100%; border-radius: 16px 16px 0 0; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(10, 8, 40, .6); }
 .hs-call .tiles { padding-bottom: 104px; }
 .hs-call .ctrl { height: 68px; }
 .hs-open {
-  position: absolute; right: 70px; bottom: 92px; z-index: 5; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 16px;
+  position: absolute; right: 48px; bottom: 92px; z-index: 5; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px;
   border-radius: 999px; background: rgba(255, 255, 255, .14); color: #fff; font-size: 13px; font-weight: 700; text-decoration: none;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: background .2s;
 }
 .hs-open:hover { background: rgba(255, 255, 255, .26); }
-.hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; z-index: 6; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff 94%); }
+.hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; z-index: 6; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff 94%); }
 
 /* ---------- Sections ---------- */
 section { position: relative; }
@@ -203,12 +199,14 @@ h2 { margin: 14px 0 0; font-size: clamp(38px, 5vw, 70px); line-height: 1; font-w
 .ctx.after { background: rgba(255, 255, 255, .72); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: inset 0 0 0 1px #fff; padding: 22px 24px; }
 .ctx.after h4 { margin: 0; font-size: 17px; font-weight: 800; }
 .ctx.after > p { margin: 3px 0 14px; font-size: 13.5px; color: var(--ink3); }
-.ctx.after .steps li { background: rgba(255, 255, 255, .8); }
+.ctx.after .steps { box-shadow: 0 0 0 1px var(--line), 0 18px 40px -28px rgba(20, 14, 70, .4); }
+.ctx.after .steps li { grid-template-columns: 78px 1fr auto; padding: 12px 14px; }
 
 /* ---------- Integrations orbit ---------- */
 .orbit-sec { padding-top: 160px; text-align: center; }
 .orbit-sec .eyebrow::before { display: none; }
 .orbit-sec .sub { margin-left: auto; margin-right: auto; }
+.orbit-sec { overflow-x: clip; }   /* the outer ring can poke past narrow screens */
 .orbit { position: relative; height: 700px; margin-top: 10px; }
 .orbit .dots { position: absolute; inset: 0; -webkit-mask: radial-gradient(38% 46% at 50% 50%, #000 10%, transparent 72%); mask: radial-gradient(38% 46% at 50% 50%, #000 10%, transparent 72%); opacity: .55; }
 .orbit svg.rings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -318,14 +316,14 @@ h2 { margin: 14px 0 0; font-size: clamp(38px, 5vw, 70px); line-height: 1; font-w
   .fl { grid-template-columns: 1fr; }
   .fl-list { display: grid; grid-template-columns: repeat(3, 1fr); }
   .fl-i b { font-size: 20px; }
-  .nav .links { display: none; }
   .ft-top { grid-template-columns: 1fr; }
 }
 @media (max-width: 860px) {
-  .hstage { height: 640px; width: calc(100% - 24px); border-radius: 22px 22px 0 0; }
-  .hs-call { left: 10px; right: 10px; top: 64px; }
-  .hs-bar span:not(.clk) { display: none; }
+  .hstage { height: 600px; width: calc(100% - 24px); padding: 10px 10px 0; border-radius: 22px 22px 0 0; }
   .hs-open { display: none; }
+  .mbar .links { display: none; }
+  .notch.isl-wrap { top: 64px; }
+  .hero { padding-top: 170px; }
   .share { grid-template-columns: 1fr; }
   .pvs { grid-template-columns: 1fr; }
   .fl-list { grid-template-columns: 1fr; }
@@ -338,8 +336,9 @@ h2 { margin: 14px 0 0; font-size: clamp(38px, 5vw, 70px); line-height: 1; font-w
 }
 @media (max-width: 640px) {
   .wrap { width: calc(100% - 32px); }
-  .nav { left: 12px; right: 12px; transform: none; justify-content: space-between; }
-  .hero { padding-top: 124px; }
+  .mbar { padding: 0 12px 0 16px; }
+  .mbar .btn { height: 38px; padding: 0 14px; font-size: 13.5px; }
+  .hero { padding-top: 150px; }
   h1 { font-size: clamp(42px, 12.4vw, 60px); }
   .sec, .orbit-sec, .pv-sec { padding-top: 110px; }
   .bx { min-height: 440px; border-radius: 26px; }
@@ -365,18 +364,19 @@ h2 { margin: 14px 0 0; font-size: clamp(38px, 5vw, 70px); line-height: 1; font-w
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="Main">
+<nav class="mbar" id="bar" aria-label="Main">
   <a class="logo" href="#top" id="logo">Whisper</a>
   <div class="links"><a href="#work">How it works</a><a href="#flow">On every call</a><a href="#integrations">Integrations</a><a href="#privacy">Privacy</a></div>
   <a class="btn dark" href="demo.html" data-guide="It’s a live call. Try it.">Watch a live call</a>
 </nav>
+<div class="notch" id="hsIsl" aria-label="Whisper, listening to the call below"></div>
 
 <header class="hero" id="top">
   <div class="gridbg"></div>
   <canvas id="ripple" aria-hidden="true"></canvas>
+  <div class="halo"></div>
   <div class="glow"></div>
   <div class="wrap">
-    <span class="kicker r"><span class="pill" id="kpill">Whisper</span>Lives in your Dynamic Island</span>
     <h1 class="r d1">It reads <span class="nw">everything.</span><br><span class="nw">It whispers</span> <span class="lav nw">one thing.</span></h1>
     <p class="lede r d2">An AI sales agent that sits on top of your calls. It reads your CRM, Slack and docs, then hands you the one fact that moves the deal.</p>
     <div class="ctas r d3">
@@ -385,17 +385,14 @@ h2 { margin: 14px 0 0; font-size: clamp(38px, 5vw, 70px); line-height: 1; font-w
     </div>
     <p class="ctas-note r d3">Works over <span data-icon="googlemeet"></span><span data-icon="microsoftteams"></span><span data-icon="zoom"></span></p>
   </div>
-  <div class="hstage r d3" id="hstage" aria-label="Whisper preview: a short simulated call">
-    <div class="dots"></div>
-    <div class="hs-bar"><b>Meet</b><span>File</span><span>Edit</span><span>View</span><span class="clk">Tue 2:46 PM</span></div>
-    <div class="hs-isl" id="hsIsl"></div>
+  <div class="hstage" id="hstage" aria-label="Whisper preview: a short simulated call">
     <div class="hs-call p-during" aria-hidden="true">
       <section class="call" data-app="meet" id="hsCall" style="height:100%">
         <div class="win" id="hsWin"></div>
         <div class="stage">
           <div class="view tiles">
-            <div class="tile" data-who="D"><div class="av">DM</div><span class="spk"><i></i><i></i><i></i></span><div class="nm"><span class="n">Dana Moss</span></div></div>
-            <div class="tile" data-who="R"><div class="av">RK</div><span class="spk"><i></i><i></i><i></i></span><div class="nm"><span class="n">Ravi Kumar</span></div></div>
+            <div class="tile has-face" data-who="D"><div class="av has-face" style="background:#2a2735 url('people/dana.webp') center/cover"></div><span class="spk"><i></i><i></i><i></i></span><div class="nm"><span class="n">Dana Moss</span></div></div>
+            <div class="tile has-face" data-who="R"><div class="av has-face" style="background:#2a2735 url('people/ravi.webp') center/cover"></div><span class="spk"><i></i><i></i><i></i></span><div class="nm"><span class="n">Ravi Kumar</span></div></div>
             <div class="tile self" data-who="Y"><div class="av">Y</div><div class="nm"><span class="n">You</span></div></div>
             <div class="caption" id="hsCap"><span class="cav"></span><b></b><span class="ct"></span></div>
           </div>
@@ -461,11 +458,11 @@ h2 { margin: 14px 0 0; font-size: clamp(38px, 5vw, 70px); line-height: 1; font-w
         <div class="fl-isl" id="flIsl"></div>
         <div class="ctx before" aria-hidden="true">
           <div class="ev"><span class="day"><small>Tue</small><b>9</b></span><div><h4>Northwind Logistics · Discovery</h4><p>2:30 – 3:00 PM · in 2 minutes</p></div><span class="go"><span data-icon="googlemeet"></span><span>Join</span></span></div>
-          <div class="ppl"><div><i>DM</i><span><b>Dana Moss</b>VP Operations</span></div><div><i>RK</i><span><b>Ravi Kumar</b>IT lead</span></div></div>
+          <div class="ppl"><div><i class="has-face" style="background:#2a2735 url('people/dana.webp') center/cover"></i><span><b>Dana Moss</b>VP Operations</span></div><div><i class="has-face" style="background:#2a2735 url('people/ravi.webp') center/cover"></i><span><b>Ravi Kumar</b>IT lead</span></div></div>
         </div>
         <div class="ctx during" aria-hidden="true">
-          <div class="t" data-who="D"><i>DM</i><span>Dana Moss</span></div>
-          <div class="t" data-who="R"><i>RK</i><span>Ravi Kumar</span></div>
+          <div class="t" data-who="D"><i class="has-face" style="background:#2a2735 url('people/dana.webp') center/cover"></i><span>Dana Moss</span></div>
+          <div class="t" data-who="R"><i class="has-face" style="background:#2a2735 url('people/ravi.webp') center/cover"></i><span>Ravi Kumar</span></div>
           <div class="fcap" id="fcap"><b></b><span></span></div>
         </div>
         <div class="ctx after" aria-hidden="true">
@@ -545,7 +542,7 @@ h2 { margin: 14px 0 0; font-size: clamp(38px, 5vw, 70px); line-height: 1; font-w
   </div>
   <div class="ft-word" aria-hidden="true">whisper</div>
   <div class="wrap ft-bot">
-    <span>Whisper is a design concept, 2026. Not a real product: the demo is a simulation, and every company, person and number in it is made up.</span>
+    <span>Whisper is a design concept, 2026. Not a real product: the demo is a simulation, and every company, person and number in it is made up. Profile photos are free stock portraits from Pexels.</span>
     <span>Logos belong to their owners. Not affiliated with Google, Microsoft, Zoom or any tool shown.</span>
   </div>
 </footer>

@@ -3,6 +3,7 @@
 // so the demo dresses the call window as that app. Simulated, not affiliated.
 import { icon } from './icons.js';
 import { ph } from './glyphs.js';
+import { faceStyle } from './faces.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -14,6 +15,8 @@ const P = {
   share: 'export', rec: 'record', apps: 'puzzle-piece', shield: ['shield-check', 'fill'], caret: 'caret-up',
   heart: 'heart', notes: 'notepad', spark: 'sparkle', back: 'arrow-left', bg: 'user-focus', gear: 'gear-six',
 };
+// The recap Whisper writes when the call ends: one labelled line per outcome.
+export const recapHTML = (items) => items.map((s) => `<li><span class="rk">${esc(s.k)}</span><span class="rt">${esc(s.t)}</span>${s.m ? `<span class="rm">${esc(s.m)}</span>` : ''}</li>`).join('');
 export const ui = (k, cls = '') => { const [n, w = 'regular'] = [].concat(P[k]); return ph(n, 'ui ' + cls, w); };
 
 const btn = (k, label, cls = '') => `<button class="rb ${cls}" tabindex="-1" aria-hidden="true" title="${label}">${ui(k)}</button>`;
@@ -34,7 +37,7 @@ export const ROOMS = {
         <div class="prev"><span class="av self-av">You</span><div class="prev-ctl">${btn('mic', 'Microphone')}${btn('cam', 'Camera')}</div><span class="prev-nm">You</span></div>
         <div class="pre-r">
           <h2>Ready to join?</h2>
-          <div class="pre-who">${Object.values(call.people).map((p) => `<span class="av sm" data-c="${p.ini}">${esc(p.ini)}</span>`).join('')}</div>
+          <div class="pre-who">${Object.values(call.people).map((p) => (faceStyle(p.name) ? `<span class="av sm has-face"${faceStyle(p.name)}></span>` : `<span class="av sm">${esc(p.ini)}</span>`)).join('')}</div>
           <p>${esc(names(call).join(' and '))} are in this call</p>
           <p class="pre-count">Starts in <b class="js-count">2:00</b></p>
           <button class="pjoin js-join">Join now</button>

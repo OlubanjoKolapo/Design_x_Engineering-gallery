@@ -105,8 +105,8 @@ export class Agent {
     if (size) { svg.setAttribute('width', size); svg.setAttribute('height', size); }
     const defs = el('defs', {}, svg);
     const U = { gradientUnits: 'userSpaceOnUse' };
-    // Glossy black, lit softly from the top left.
-    grad(defs, 'radialGradient', id + 'b', { ...U, cx: -9, cy: -24, r: 62 }, [['0', '#3b3b4b'], ['.32', '#17171f'], ['.75', '#08080d'], ['1', '#040407']]);
+    // Glossy deep plum (almost black), lit softly from the top left.
+    grad(defs, 'radialGradient', id + 'b', { ...U, cx: -9, cy: -24, r: 62 }, [['0', '#4d4566'], ['.32', '#241e38'], ['.75', '#151126'], ['1', '#0c0a18']]);
     // The iridescent rim: ice, lavender, a touch of pink.
     grad(defs, 'linearGradient', id + 'r', { ...U, x1: -26, y1: -36, x2: 28, y2: 30 }, [['0', '#9fe9ff'], ['.45', '#b9adff'], ['.8', '#e9a8f2'], ['1', '#8f84ff']]);
     grad(defs, 'radialGradient', id + 's', {}, [['0', '#fff', '.55'], ['1', '#fff', '0']]);
@@ -367,4 +367,4 @@ export class Agent {
 
 // The Whisper mark: Whisp's head, glossy black with white eyes and the rim of light.
 let markId = 0;
-export const mark = (size = 22, id = 'wmk' + (++markId)) => `<svg class="wmark" width="${size}" height="${size}" viewBox="-30 -33 60 60" aria-hidden="true"><defs><radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="-9" cy="-24" r="60"><stop offset="0" stop-color="#3b3b4b"/><stop offset=".35" stop-color="#16161e"/><stop offset="1" stop-color="#050508"/></radialGradient><linearGradient id="${id}r" gradientUnits="userSpaceOnUse" x1="-26" y1="-36" x2="28" y2="30"><stop offset="0" stop-color="#9fe9ff"/><stop offset=".45" stop-color="#b9adff"/><stop offset=".8" stop-color="#e9a8f2"/><stop offset="1" stop-color="#8f84ff"/></linearGradient></defs><path d="${bodyPath(0)}" fill="url(#${id})" stroke="url(#${id}r)" stroke-width="2.4"/><rect x="-10.8" y="-18.5" width="5.6" height="11.4" rx="2.8" fill="#fff" transform="rotate(-6 -8 -12.8)"/><rect x="5.2" y="-18.5" width="5.6" height="11.4" rx="2.8" fill="#fff" transform="rotate(-6 8 -12.8)"/></svg>`;
+export const mark = (size = 22, id = 'wmk' + (++markId)) => `<svg class="wmark" width="${size}" height="${size}" viewBox="-30 -33 60 60" aria-hidden="true"><defs><radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="-9" cy="-24" r="60"><stop offset="0" stop-color="#4d4566"/><stop offset=".35" stop-color="#231d37"/><stop offset="1" stop-color="#0c0a18"/></radialGradient><linearGradient id="${id}r" gradientUnits="userSpaceOnUse" x1="-26" y1="-36" x2="28" y2="30"><stop offset="0" stop-color="#9fe9ff"/><stop offset=".45" stop-color="#b9adff"/><stop offset=".8" stop-color="#e9a8f2"/><stop offset="1" stop-color="#8f84ff"/></linearGradient></defs><path d="${bodyPath(0)}" fill="url(#${id})" stroke="url(#${id}r)" stroke-width="2.4"/><rect x="-10.8" y="-18.5" width="5.6" height="11.4" rx="2.8" fill="#fff" transform="rotate(-6 -8 -12.8)"/><rect x="5.2" y="-18.5" width="5.6" height="11.4" rx="2.8" fill="#fff" transform="rotate(-6 8 -12.8)"/></svg>`;
